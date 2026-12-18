@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { QRCodeSVG } from 'qrcode.react';
-import { ArrowRight, Check, Crown, Award, Lock, Users, QrCode, X, Printer } from 'lucide-react';
+import { ArrowRight, Check, Crown, Award, Lock, Users, QrCode, X, Printer, HelpCircle } from 'lucide-react';
 import {
   findPreRegistered,
   findExistingCheckin,
@@ -13,6 +13,7 @@ import { getRandomGreeting } from './utils/greetings';
 import AlumniPassCard from './components/AlumniPassCard';
 import AlumniAdminDashboard from './components/AlumniAdminDashboard';
 import BatchmatesWall from './components/BatchmatesWall';
+import PortalGuideModal from './components/PortalGuideModal';
 
 const TARGET_DATE = new Date('2027-01-10T11:00:00+05:30').getTime();
 const COURSES = ['BBA', 'MIB', 'BCA', 'B.Sc (BT/MB)', 'M.Sc (BT)', 'BAJMC'];
@@ -83,6 +84,7 @@ export default function App() {
   const [confirmedPass, setConfirmedPass] = useState(null);
   const [errorMsg, setErrorMsg] = useState('');
   const [showQrModal, setShowQrModal] = useState(false);
+  const [showGuideModal, setShowGuideModal] = useState(false);
 
   // Auto-determined tier: Pre-reg uses dataset tier; Walk-in uses Batch Year (<= 2015 -> Platinum, >= 2016 -> Gold)
   const resolvedCategory = selectedAlum ? selectedAlum.category : inferTierFromBatchYear(batchYear);
@@ -263,6 +265,14 @@ export default function App() {
 
       <main className="flex-1 max-w-4xl w-full mx-auto px-4 sm:px-6 pt-4 pb-16 space-y-8">
         <div className="flex justify-end items-center gap-4">
+          <button
+            type="button"
+            onClick={() => setShowGuideModal(true)}
+            className="text-[11px] font-semibold text-slate-500 hover:text-white flex items-center gap-1.5 cursor-pointer transition-colors"
+          >
+            <HelpCircle className="w-3 h-3" />
+            <span>Portal Guide</span>
+          </button>
           <button
             type="button"
             onClick={() => setShowQrModal(true)}
@@ -747,6 +757,7 @@ export default function App() {
           </div>
         </div>
       )}
+      <PortalGuideModal isOpen={showGuideModal} onClose={() => setShowGuideModal(false)} />
     </div>
   );
 }
