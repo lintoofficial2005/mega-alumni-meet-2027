@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
-import { ArrowRight, Check, Crown, Award, Lock, Users } from 'lucide-react';
+import { QRCodeSVG } from 'qrcode.react';
+import { ArrowRight, Check, Crown, Award, Lock, Users, QrCode, X, Printer } from 'lucide-react';
 import {
   findPreRegistered,
   findExistingCheckin,
@@ -81,6 +82,7 @@ export default function App() {
 
   const [confirmedPass, setConfirmedPass] = useState(null);
   const [errorMsg, setErrorMsg] = useState('');
+  const [showQrModal, setShowQrModal] = useState(false);
 
   // Auto-determined tier: Pre-reg uses dataset tier; Walk-in uses Batch Year (<= 2015 -> Platinum, >= 2016 -> Gold)
   const resolvedCategory = selectedAlum ? selectedAlum.category : inferTierFromBatchYear(batchYear);
@@ -260,7 +262,15 @@ export default function App() {
       </header>
 
       <main className="flex-1 max-w-4xl w-full mx-auto px-4 sm:px-6 pt-4 pb-16 space-y-8">
-        <div className="flex justify-end">
+        <div className="flex justify-end items-center gap-4">
+          <button
+            type="button"
+            onClick={() => setShowQrModal(true)}
+            className="text-[11px] font-semibold text-slate-500 hover:text-[#3B82F6] flex items-center gap-1.5 cursor-pointer transition-colors"
+          >
+            <QrCode className="w-3 h-3" />
+            <span>QR Standee</span>
+          </button>
           <button
             type="button"
             onClick={() => {
@@ -692,6 +702,51 @@ export default function App() {
       <footer className="py-6 text-center text-[11px] text-slate-600">
         IMS Ghaziabad (University Courses Campus) · Alumni Relations Cell: +91-9667311212
       </footer>
+
+      {/* Public Entrance Registration QR Modal */}
+      {showQrModal && (
+        <div
+          className="fixed inset-0 z-50 bg-black/80 backdrop-blur-xs flex items-center justify-center p-4"
+          onClick={() => setShowQrModal(false)}
+        >
+          <div
+            onClick={(e) => e.stopPropagation()}
+            className="w-full max-w-sm rounded-3xl bg-[#0A0A0E] p-6 space-y-5 text-center shadow-2xl"
+          >
+            <div className="flex items-center justify-between">
+              <span className="text-[11px] uppercase tracking-[0.2em] text-[#D4AF37] font-semibold">
+                Check-In QR Code
+              </span>
+              <button
+                type="button"
+                onClick={() => setShowQrModal(false)}
+                className="p-1.5 rounded-lg text-slate-400 hover:text-white cursor-pointer"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            </div>
+            <div className="space-y-1">
+              <h3 className="font-display text-2xl text-white">Mega Alumni Meet 2027</h3>
+              <p className="text-xs text-slate-400">Scan to open check-in &amp; claim your VIP pass</p>
+            </div>
+            <div className="inline-block bg-white p-4 rounded-2xl shadow-xl">
+              <QRCodeSVG
+                value={typeof window !== 'undefined' ? window.location.origin : 'https://mega-alumni-meet-2027.vercel.app'}
+                size={190}
+                level="H"
+              />
+            </div>
+            <button
+              type="button"
+              onClick={() => window.print()}
+              className="w-full py-2.5 rounded-xl bg-[#D4AF37] hover:bg-[#E5C158] text-xs font-semibold text-black flex items-center justify-center gap-1.5 cursor-pointer"
+            >
+              <Printer className="w-3.5 h-3.5" />
+              <span>Print QR Standee</span>
+            </button>
+          </div>
+        </div>
+      )}
     </div>
   );
 }
