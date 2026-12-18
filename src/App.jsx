@@ -1,13 +1,17 @@
 import React, { useState, useEffect } from 'react';
-import { ArrowRight, Check, Crown, Award, Lock } from 'lucide-react';
+import { ArrowRight, Check, Crown, Award, Lock, Users } from 'lucide-react';
 import {
-  findPreRegisteredByPhone,
+  findPreRegistered,
+  findExistingCheckin,
   saveAlumniCheckin,
-  normalizePhone
+  getPublicBatchmates,
+  normalizePhone,
+  maskPhone
 } from './db/alumniDb';
 import { getRandomGreeting } from './utils/greetings';
 import AlumniPassCard from './components/AlumniPassCard';
 import AlumniAdminDashboard from './components/AlumniAdminDashboard';
+import BatchmatesWall from './components/BatchmatesWall';
 
 const TARGET_DATE = new Date('2027-01-10T11:00:00+05:30').getTime();
 const COURSES = ['BBA', 'MIB', 'BCA', 'B.Sc (BT/MB)', 'M.Sc (BT)', 'BAJMC'];
@@ -20,9 +24,11 @@ function inferTierFromBatchYear(batchYear) {
 
 export default function App() {
   const [isBooting, setIsBooting] = useState(true);
-  const [route, setRoute] = useState(() =>
-    window.location.hash === '#admin' ? 'admin' : 'portal'
-  );
+  const [route, setRoute] = useState(() => {
+    if (window.location.hash === '#admin') return 'admin';
+    if (window.location.hash === '#batchmates') return 'batchmates';
+    return 'portal';
+  });
 
   const [countdown, setCountdown] = useState({ days: 0, hours: 0, mins: 0, secs: 0 });
 
@@ -47,15 +53,21 @@ export default function App() {
   }, []);
 
   useEffect(() => {
-    const onHash = () => setRoute(window.location.hash === '#admin' ? 'admin' : 'portal');
+    const onHash = () => {
+      if (window.location.hash === '#admin') setRoute('admin');
+      else if (window.location.hash === '#batchmates') setRoute('batchmates');
+      else setRoute('portal');
+    };
     window.addEventListener('hashchange', onHash);
     return () => window.removeEventListener('hashchange', onHash);
   }, []);
 
   const [mode, setMode] = useState('prereg'); // 'prereg' | 'walkin'
-  const [lookupPhone, setLookupPhone] = useState('');
+  const [lookupQuery, setLookupQuery] = useState('');
   const [matches, setMatches] = useState([]);
+  const [existingPassMatch, setExistingPassMatch] = useState(null);
   const [selectedAlum, setSelectedAlum] = useState(null);
+  const [batchmatesPreview, setBatchmatesPreview] = useState([]);
 
   const [name, setName] = useState('');
   const [phone, setPhone] = useState('');
@@ -110,22 +122,45 @@ export default function App() {
     );
   }
 
-  const handleLookupChange = (val) => {
-    setLookupPhone(val);
+  if (route === 'batchmates') {
+    return (
+      <BatchmatesWall
+        highlightCourse={confirmedPass?.course || ''}
+        highlightBatch={confirmedPass?.batchYear || ''}
+        onBack={() => {
+          window.location.hash = '';
+          setRoute('portal');
+        }}
+      />
+    );
+  }
+
+  const handleLookupChange = async (val) => {
+    setLookupQuery(val);
     setSelectedAlum(null);
     setErrorMsg('');
+    setMatches(findPreRegistered(val));
     const digits = normalizePhone(val);
-    if (digits.length >= 7) {
-      setMatches(findPreRegisteredByPhone(digits));
+    if (digits.length >= 10) {
+      const existing = await findExistingCheckin({ phone: digits });
+      setExistingPassMatch(existing);
     } else {
-      setMatches([]);
+      setExistingPassMatch(null);
     }
   };
 
-  const handleSelectMatch = (alum) => {
+  const handleSelectMatch = async (alum) => {
+    const existing = await findExistingCheckin({ phone: alum.phone, passCode: alum.passCode });
+    if (existing) {
+      setConfirmedPass(existing);
+      getPublicBatchmates().then((all) => {
+        setBatchmatesPreview(all.filter((b) => b.passCode !== existing.passCode).slice(0, 4));
+      });
+      return;
+    }
     setSelectedAlum(alum);
     setName(alum.name);
-    setPhone(alum.phone);
+    setPhone(alum.phone || '');
     setEmail(alum.email || '');
     setCourse(alum.course || 'BBA');
     setPassCode(alum.passCode);
@@ -164,6 +199,11 @@ export default function App() {
     });
 
     setConfirmedPass(saved);
+    getPublicBatchmates().then((all) => {
+      const others = all.filter((b) => b.passCode !== saved.passCode);
+      const sameCourse = others.filter((b) => b.course === saved.course);
+      setBatchmatesPreview((sameCourse.length > 0 ? sameCourse : others).slice(0, 4));
+    });
 
     // Tactile mobile haptic double-tap confirmation
     if (typeof navigator !== 'undefined' && typeof navigator.vibrate === 'function') {
@@ -173,8 +213,9 @@ export default function App() {
 
   const resetForm = () => {
     setConfirmedPass(null);
-    setLookupPhone('');
+    setLookupQuery('');
     setMatches([]);
+    setExistingPassMatch(null);
     setSelectedAlum(null);
     setName('');
     setPhone('');
@@ -269,11 +310,64 @@ export default function App() {
         </section>
 
         {confirmedPass ? (
-          <AlumniPassCard
-            record={confirmedPass}
-            onShuffleGreeting={shuffleGreeting}
-            onEditDetails={resetForm}
-          />
+          <div className="space-y-6">
+            <AlumniPassCard
+              record={confirmedPass}
+              onShuffleGreeting={shuffleGreeting}
+              onEditDetails={resetForm}
+            />
+
+            {/* Who's Here From Your Batch / Course */}
+            <div className="max-w-xl mx-auto rounded-3xl bg-[#0A0A0D] p-6 space-y-4">
+              <div className="flex items-center justify-between gap-3">
+                <div className="flex items-center gap-2">
+                  <Users className="w-4 h-4 text-[#3B82F6]" />
+                  <span className="text-xs font-medium text-white">
+                    {batchmatesPreview.length > 0
+                      ? `On Campus Today (${confirmedPass.course})`
+                      : 'Batchmates Wall'}
+                  </span>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => {
+                    window.location.hash = '#batchmates';
+                    setRoute('batchmates');
+                  }}
+                  className="text-xs font-medium text-[#D4AF37] hover:underline cursor-pointer"
+                >
+                  View All Batchmates →
+                </button>
+              </div>
+
+              {batchmatesPreview.length === 0 ? (
+                <p className="text-xs text-slate-500">
+                  You&apos;re among the first from your batch to check in! Others from {confirmedPass.course} will appear here as they arrive.
+                </p>
+              ) : (
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                  {batchmatesPreview.map((b) => (
+                    <div
+                      key={b.id || b.passCode}
+                      className="rounded-xl bg-black px-3.5 py-2.5 flex items-center justify-between gap-2"
+                    >
+                      <div className="min-w-0">
+                        <div className="text-xs font-medium text-white truncate">{b.name}</div>
+                        <div className="text-[11px] text-slate-500 truncate">
+                          {b.course}{b.batchYear ? ` · ${b.batchYear}` : ''}
+                        </div>
+                      </div>
+                      {b.category === 'Platinum' ? (
+                        <Crown className="w-3.5 h-3.5 text-slate-300 shrink-0" />
+                      ) : (
+                        <Award className="w-3.5 h-3.5 text-[#D4AF37] shrink-0" />
+                      )}
+                    </div>
+                  ))}
+                </div>
+              )}
+            </div>
+          </div>
         ) : (
           <section className="max-w-xl mx-auto">
             <div className="flex justify-center gap-8 mb-7 text-xs font-medium tracking-wider uppercase">
@@ -316,23 +410,46 @@ export default function App() {
                     Welcome Back
                   </h2>
                   <p className="text-xs text-slate-400 font-normal">
-                    Enter your registered 10-digit mobile number to load your Platinum or Gold pass.
+                    Enter your 10-digit mobile number or full name to retrieve your pass.
                   </p>
                 </div>
 
                 <div className="flex items-center rounded-2xl bg-black px-4 py-3.5 focus-within:ring-1 focus-within:ring-[#D4AF37]">
-                  <span className="text-sm font-medium text-slate-500 pr-3 select-none">+91</span>
                   <input
-                    type="tel"
-                    value={lookupPhone}
+                    type="text"
+                    value={lookupQuery}
                     onChange={(e) => handleLookupChange(e.target.value)}
-                    placeholder="10-digit mobile number"
+                    placeholder="Mobile number or full name"
                     className="w-full bg-transparent text-base font-medium text-white tracking-wide focus:outline-none"
                     autoFocus
                   />
                 </div>
 
-                {matches.length > 0 && (
+                {/* Returning Alumni: Already Checked In -> View My Pass */}
+                {existingPassMatch && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setConfirmedPass(existingPassMatch);
+                      getPublicBatchmates().then((all) => {
+                        setBatchmatesPreview(all.filter((b) => b.passCode !== existingPassMatch.passCode).slice(0, 4));
+                      });
+                    }}
+                    className="w-full p-4 rounded-2xl bg-[#D4AF37]/15 hover:bg-[#D4AF37]/20 flex items-center justify-between gap-3 cursor-pointer transition-colors text-left"
+                  >
+                    <div>
+                      <div className="text-[10px] uppercase tracking-[0.18em] text-[#D4AF37] font-medium">
+                        Already Checked In
+                      </div>
+                      <div className="text-sm font-medium text-white mt-0.5">
+                        View {existingPassMatch.name}&apos;s {existingPassMatch.category} Pass
+                      </div>
+                    </div>
+                    <ArrowRight className="w-4 h-4 text-[#D4AF37] shrink-0" />
+                  </button>
+                )}
+
+                {matches.length > 0 && !existingPassMatch && (
                   <div className="space-y-2.5">
                     {matches.map((m) => (
                       <button
@@ -342,7 +459,7 @@ export default function App() {
                         className="w-full text-left p-4 rounded-2xl bg-[#111116] hover:bg-[#171720] flex items-center justify-between gap-4 cursor-pointer transition-colors"
                       >
                         <div>
-                          <div className="font-bold text-sm text-white flex items-center gap-2">
+                          <div className="font-medium text-sm text-white flex items-center gap-2">
                             <span>{m.name}</span>
                             {m.category === 'Platinum' ? (
                               <Crown className="w-3.5 h-3.5 text-slate-200" />
@@ -351,7 +468,7 @@ export default function App() {
                             )}
                           </div>
                           <div className="text-xs text-slate-400 mt-0.5">
-                            <span className="text-[#3B82F6] font-semibold">{m.course}</span> · {m.category} · {m.passCode}
+                            <span className="text-[#3B82F6] font-medium">{m.course}</span> · {m.category} · {maskPhone(m.phone)}
                           </div>
                         </div>
                         <ArrowRight className="w-4 h-4 text-[#D4AF37] shrink-0" />
@@ -360,18 +477,20 @@ export default function App() {
                   </div>
                 )}
 
-                {normalizePhone(lookupPhone).length >= 10 && matches.length === 0 && (
+                {(normalizePhone(lookupQuery).length >= 10 || lookupQuery.trim().length >= 4) && matches.length === 0 && !existingPassMatch && (
                   <div className="text-center space-y-2 pt-1">
                     <p className="text-xs text-slate-400">
-                      Number not found in the confirmed list.
+                      Not found in the confirmed list.
                     </p>
                     <button
                       type="button"
                       onClick={() => {
-                        setPhone(normalizePhone(lookupPhone));
+                        const d = normalizePhone(lookupQuery);
+                        if (d.length >= 10) setPhone(d);
+                        else setName(lookupQuery.trim());
                         setMode('walkin');
                       }}
-                      className="text-xs font-bold text-[#D4AF37] hover:underline cursor-pointer"
+                      className="text-xs font-medium text-[#D4AF37] hover:underline cursor-pointer"
                     >
                       Continue as Walk-In Guest →
                     </button>

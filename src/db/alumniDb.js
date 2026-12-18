@@ -16,19 +16,49 @@ export function normalizePhone(raw) {
   return digits;
 }
 
-export function findPreRegisteredByPhone(phoneInput) {
-  const target = normalizePhone(phoneInput);
-  if (target.length < 7) return [];
-  return PREREGISTERED_ALUMNI.filter(
-    (a) => a.phone && (a.phone === target || a.phone.endsWith(target))
-  );
+export function maskPhone(phone) {
+  const d = normalizePhone(phone);
+  if (d.length < 6) return 'Number on file';
+  return `${d.slice(0, 2)}${'*'.repeat(d.length - 4)}${d.slice(-2)}`;
+}
+
+// Supports both 7+ digit phone lookup AND 3+ character name fallback (for blank/typo numbers in Excel)
+export function findPreRegistered(queryInput) {
+  const raw = String(queryInput || '').trim();
+  const digits = normalizePhone(raw);
+
+  if (digits.length >= 7 && !/[a-zA-Z]/.test(raw)) {
+    return PREREGISTERED_ALUMNI.filter(
+      (a) => a.phone && (a.phone === digits || a.phone.endsWith(digits))
+    );
+  }
+
+  const textQuery = raw.toLowerCase();
+  if (textQuery.length >= 3) {
+    return PREREGISTERED_ALUMNI
+      .filter((a) => (a.name || '').toLowerCase().includes(textQuery))
+      .slice(0, 8);
+  }
+
+  return [];
+}
+
+export async function findExistingCheckin({ phone = '', passCode = '' }) {
+  const norm = normalizePhone(phone);
+  if (norm.length >= 7) {
+    const byPhone = await alumniDb.checkins.where('phone').equals(norm).first();
+    if (byPhone) return byPhone;
+  }
+  if (passCode) {
+    const byPass = await alumniDb.checkins.where('passCode').equals(passCode).first();
+    if (byPass) return byPass;
+  }
+  return null;
 }
 
 export async function saveAlumniCheckin(payload) {
   const phone = normalizePhone(payload.phone);
-  const existing = phone
-    ? await alumniDb.checkins.where('phone').equals(phone).first()
-    : null;
+  const existing = await findExistingCheckin({ phone, passCode: payload.passCode });
 
   const greeting =
     payload.greeting || getRandomGreeting(payload.category || 'Gold', payload.name + phone);
@@ -62,4 +92,19 @@ export async function saveAlumniCheckin(payload) {
 
 export async function getAllCheckins() {
   return alumniDb.checkins.orderBy('checkedInAt').reverse().toArray();
+}
+
+// Privacy-safe projection for Batchmates Wall (zero phone, email, or spouse contact info)
+export async function getPublicBatchmates() {
+  const all = await getAllCheckins();
+  return all.map((r) => ({
+    id: r.id,
+    passCode: r.passCode,
+    name: r.name,
+    course: r.course,
+    batchYear: r.batchYear,
+    companyRole: r.companyRole,
+    category: r.category,
+    checkedInAt: r.checkedInAt
+  }));
 }
