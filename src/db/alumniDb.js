@@ -94,6 +94,14 @@ export async function getAllCheckins() {
   return alumniDb.checkins.orderBy('checkedInAt').reverse().toArray();
 }
 
+export async function deleteCheckin(id) {
+  return alumniDb.checkins.delete(id);
+}
+
+export async function clearAllCheckins() {
+  return alumniDb.checkins.clear();
+}
+
 // Privacy-safe projection for Batchmates Wall (zero phone, email, or spouse contact info)
 export async function getPublicBatchmates() {
   const all = await getAllCheckins();
