@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { QRCodeSVG } from 'qrcode.react';
-import { ArrowRight, Check, Crown, Award, Lock, Users, QrCode, X, Printer, HelpCircle } from 'lucide-react';
+import { ArrowRight, Check, Crown, Award, Lock, Users, QrCode, X, Printer, EyeOff, Eye } from 'lucide-react';
 import {
   findPreRegistered,
   findExistingCheckin,
@@ -13,7 +13,6 @@ import { getRandomGreeting } from './utils/greetings';
 import AlumniPassCard from './components/AlumniPassCard';
 import AlumniAdminDashboard from './components/AlumniAdminDashboard';
 import BatchmatesWall from './components/BatchmatesWall';
-import PortalGuideModal from './components/PortalGuideModal';
 
 const TARGET_DATE = new Date('2027-01-10T11:00:00+05:30').getTime();
 const COURSES = ['BBA', 'MIB', 'BCA', 'B.Sc (BT/MB)', 'M.Sc (BT)', 'BAJMC'];
@@ -84,7 +83,7 @@ export default function App() {
   const [confirmedPass, setConfirmedPass] = useState(null);
   const [errorMsg, setErrorMsg] = useState('');
   const [showQrModal, setShowQrModal] = useState(false);
-  const [showGuideModal, setShowGuideModal] = useState(false);
+  const [showInlineGuide, setShowInlineGuide] = useState(true);
 
   // Auto-determined tier: Pre-reg uses dataset tier; Walk-in uses Batch Year (<= 2015 -> Platinum, >= 2016 -> Gold)
   const resolvedCategory = selectedAlum ? selectedAlum.category : inferTierFromBatchYear(batchYear);
@@ -264,34 +263,43 @@ export default function App() {
       </header>
 
       <main className="flex-1 max-w-4xl w-full mx-auto px-4 sm:px-6 pt-4 pb-16 space-y-8">
-        <div className="flex justify-end items-center gap-4">
-          <button
-            type="button"
-            onClick={() => setShowGuideModal(true)}
-            className="text-[11px] font-semibold text-slate-500 hover:text-white flex items-center gap-1.5 cursor-pointer transition-colors"
-          >
-            <HelpCircle className="w-3 h-3" />
-            <span>Portal Guide</span>
-          </button>
-          <button
-            type="button"
-            onClick={() => setShowQrModal(true)}
-            className="text-[11px] font-semibold text-slate-500 hover:text-[#3B82F6] flex items-center gap-1.5 cursor-pointer transition-colors"
-          >
-            <QrCode className="w-3 h-3" />
-            <span>QR Standee</span>
-          </button>
-          <button
-            type="button"
-            onClick={() => {
-              window.location.hash = '#admin';
-              setRoute('admin');
-            }}
-            className="text-[11px] font-semibold text-slate-500 hover:text-[#D4AF37] flex items-center gap-1.5 cursor-pointer transition-colors"
-          >
-            <Lock className="w-3 h-3" />
-            <span>Host Desk</span>
-          </button>
+        <div className="flex flex-col items-end gap-1.5">
+          <div className="flex justify-end items-center gap-4">
+            <button
+              type="button"
+              onClick={() => setShowInlineGuide((v) => !v)}
+              className="text-[11px] font-medium text-slate-500 hover:text-white flex items-center gap-1 cursor-pointer transition-colors"
+            >
+              {showInlineGuide ? <EyeOff className="w-3 h-3" /> : <Eye className="w-3 h-3" />}
+              <span>{showInlineGuide ? 'Hide Guide' : 'Show Guide'}</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => setShowQrModal(true)}
+              className="text-[11px] font-semibold text-slate-500 hover:text-[#3B82F6] flex items-center gap-1.5 cursor-pointer transition-colors"
+            >
+              <QrCode className="w-3 h-3" />
+              <span>QR Standee</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                window.location.hash = '#admin';
+                setRoute('admin');
+              }}
+              className="text-[11px] font-semibold text-slate-500 hover:text-[#D4AF37] flex items-center gap-1.5 cursor-pointer transition-colors"
+            >
+              <Lock className="w-3 h-3" />
+              <span>Host Desk</span>
+            </button>
+          </div>
+
+          {showInlineGuide && (
+            <div className="pointer-events-none flex flex-wrap justify-end gap-3 text-[10px] text-slate-400">
+              <span className="text-[#3B82F6]">↑ Printable Gate QR</span>
+              <span className="text-[#D4AF37]">↑ PIN: 2027 · Scanner, Delete &amp; Excel</span>
+            </div>
+          )}
         </div>
 
         {/* Editorial Title + Live Countdown */}
@@ -390,6 +398,13 @@ export default function App() {
           </div>
         ) : (
           <section className="max-w-xl mx-auto">
+            {showInlineGuide && (
+              <div className="pointer-events-none flex items-center justify-center gap-6 mb-2 text-[10px] text-slate-400">
+                <span>↓ 273 Master List (Mobile / Name)</span>
+                <span className="text-slate-600">|</span>
+                <span>↓ Auto Tier by Batch Year</span>
+              </div>
+            )}
             <div className="flex justify-center gap-8 mb-7 text-xs font-medium tracking-wider uppercase">
               <button
                 type="button"
@@ -677,6 +692,24 @@ export default function App() {
           </section>
         )}
 
+        {/* Minimal Non-Blocking Flow Diagram for Director / Faculty Review */}
+        {showInlineGuide && !confirmedPass && (
+          <section className="max-w-3xl mx-auto rounded-2xl bg-[#07070A] px-5 py-4 space-y-2.5">
+            <div className="text-[10px] uppercase tracking-[0.2em] text-[#D4AF37] font-medium text-center">
+              Portal Flow Overview (Director &amp; Faculty Guide)
+            </div>
+            <div className="flex flex-wrap items-center justify-center gap-2 text-[11px] text-slate-300">
+              <span className="px-2.5 py-1 rounded-lg bg-black text-white">1. Mobile / Name Lookup</span>
+              <ArrowRight className="w-3.5 h-3.5 text-[#3B82F6]" />
+              <span className="px-2.5 py-1 rounded-lg bg-black text-white">2. Auto Platinum / Gold + Spouse</span>
+              <ArrowRight className="w-3.5 h-3.5 text-[#D4AF37]" />
+              <span className="px-2.5 py-1 rounded-lg bg-black text-white">3. VIP QR Pass &amp; Batchmates</span>
+              <ArrowRight className="w-3.5 h-3.5 text-[#3B82F6]" />
+              <span className="px-2.5 py-1 rounded-lg bg-black text-white">4. Host Desk (Scan &amp; Excel)</span>
+            </div>
+          </section>
+        )}
+
         {/* Grounded Event-Day Flow Strip */}
         <section className="max-w-3xl mx-auto pt-4 grid grid-cols-1 sm:grid-cols-3 gap-4 text-center sm:text-left">
           <div className="rounded-2xl bg-[#07070A] p-4 space-y-1">
@@ -757,7 +790,6 @@ export default function App() {
           </div>
         </div>
       )}
-      <PortalGuideModal isOpen={showGuideModal} onClose={() => setShowGuideModal(false)} />
     </div>
   );
 }
