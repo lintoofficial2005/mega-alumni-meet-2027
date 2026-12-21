@@ -179,17 +179,17 @@ export default function AlumniAdminDashboard({ onBack }) {
     img.onload = () => {
       ctx.fillStyle = '#F6F3EC';
       ctx.fillRect(0, 0, W, H);
-      ctx.fillStyle = '#1D4ED8';
+      ctx.fillStyle = '#000044';
       ctx.fillRect(0, 0, W, 14);
       ctx.fillStyle = '#C6972C';
       ctx.fillRect(0, H - 14, W, 14);
 
       ctx.textAlign = 'center';
-      ctx.fillStyle = '#1D4ED8';
+      ctx.fillStyle = '#000044';
       ctx.font = 'bold 24px sans-serif';
       ctx.fillText('IMS GHAZIABAD · UNIVERSITY COURSES CAMPUS', W / 2, 110);
 
-      ctx.fillStyle = '#141821';
+      ctx.fillStyle = '#000044';
       ctx.font = 'bold 58px serif';
       ctx.fillText('Mega Alumni Meet 2027', W / 2, 195);
 
@@ -205,13 +205,13 @@ export default function AlumniAdminDashboard({ onBack }) {
       ctx.fillRect(cardX, cardY, cardW, cardH);
       ctx.drawImage(img, cardX + 55, cardY + 55, cardW - 110, cardH - 110);
 
-      ctx.fillStyle = '#141821';
+      ctx.fillStyle = '#000044';
       ctx.font = 'bold 28px sans-serif';
       ctx.fillText('Sunday, 10th Jan 2027  ·  11:00 AM Onwards (Followed by Lunch)', W / 2, 1230);
       ctx.fillStyle = '#525B6B';
       ctx.font = '24px sans-serif';
       ctx.fillText('IMS Ghaziabad, NH-9, Ghaziabad', W / 2, 1290);
-      ctx.fillStyle = '#1D4ED8';
+      ctx.fillStyle = '#000044';
       ctx.font = '22px monospace';
       ctx.fillText(window.location.origin, W / 2, 1420);
 
@@ -345,14 +345,14 @@ export default function AlumniAdminDashboard({ onBack }) {
   const publicUrl = typeof window !== 'undefined' ? window.location.origin : 'https://mega-alumni-meet-2027.vercel.app';
 
   return (
-    <div className="min-h-screen bg-[#F6F3EC] text-[#141821] flex flex-col">
+    <div className="min-h-screen bg-[#F6F3EC] text-[#000044] flex flex-col">
       <header className="bg-[#F6F3EC]/95 backdrop-blur-md px-4 sm:px-8 py-4 sticky top-0 z-20">
         <div className="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-3">
           <div>
-            <div className="text-[10px] font-semibold uppercase tracking-[0.2em] text-[#1D4ED8]">
+            <div className="text-[10px] font-semibold uppercase tracking-[0.2em] text-[#000044]">
               IMS Ghaziabad • Alumni Relations Cell
             </div>
-            <h1 className="font-display text-2xl font-normal text-[#141821]">
+            <h1 className="font-display text-2xl font-normal text-[#000044]">
               Mega Alumni Meet <span className="text-[#B5861D]">2027</span> — Host Desk
             </h1>
           </div>
@@ -367,15 +367,15 @@ export default function AlumniAdminDashboard({ onBack }) {
                     setScanError('');
                     setShowScannerModal(true);
                   }}
-                  className="px-3 py-2 rounded-xl bg-white hover:bg-[#EAE5DA] text-[#141821] text-xs font-medium flex items-center gap-1.5 cursor-pointer shadow-2xs"
+                  className="px-3 py-2 rounded-xl bg-white hover:bg-[#EAE5DA] text-[#000044] text-xs font-medium flex items-center gap-1.5 cursor-pointer shadow-2xs"
                 >
-                  <ScanLine className="w-3.5 h-3.5 text-[#1D4ED8]" />
+                  <ScanLine className="w-3.5 h-3.5 text-[#000044]" />
                   <span>Scan Pass</span>
                 </button>
                 <button
                   type="button"
                   onClick={() => setShowStandeeModal(true)}
-                  className="px-3 py-2 rounded-xl bg-white hover:bg-[#EAE5DA] text-[#141821] text-xs font-medium flex items-center gap-1.5 cursor-pointer shadow-2xs"
+                  className="px-3 py-2 rounded-xl bg-white hover:bg-[#EAE5DA] text-[#000044] text-xs font-medium flex items-center gap-1.5 cursor-pointer shadow-2xs"
                 >
                   <QrCode className="w-3.5 h-3.5 text-[#B5861D]" />
                   <span>QR Standee</span>
@@ -402,7 +402,7 @@ export default function AlumniAdminDashboard({ onBack }) {
                 <button
                   type="button"
                   onClick={handleLock}
-                  className="px-3 py-2 rounded-xl bg-[#EAE5DA] hover:bg-[#DFD9CC] text-[#141821] text-xs font-medium flex items-center gap-1.5 cursor-pointer"
+                  className="px-3 py-2 rounded-xl bg-[#EAE5DA] hover:bg-[#DFD9CC] text-[#000044] text-xs font-medium flex items-center gap-1.5 cursor-pointer"
                 >
                   <Unlock className="w-3.5 h-3.5" />
                   <span>Lock</span>
@@ -412,7 +412,7 @@ export default function AlumniAdminDashboard({ onBack }) {
             <button
               type="button"
               onClick={onBack}
-              className="px-3.5 py-2 rounded-xl bg-[#1D4ED8] hover:bg-[#1E40AF] text-white text-xs font-semibold flex items-center gap-1.5 cursor-pointer shadow-2xs"
+              className="px-3.5 py-2 rounded-xl bg-[#000044] hover:bg-[#000066] text-white text-xs font-semibold flex items-center gap-1.5 cursor-pointer shadow-2xs"
             >
               <ArrowLeft className="w-3.5 h-3.5" />
               <span>Check-In Desk</span>
@@ -431,7 +431,7 @@ export default function AlumniAdminDashboard({ onBack }) {
               <Lock className="w-6 h-6" />
             </div>
             <div className="space-y-1">
-              <h2 className="text-lg font-semibold text-[#141821]">Host / Admin Only</h2>
+              <h2 className="text-lg font-semibold text-[#000044]">Host / Admin Only</h2>
               <p className="text-xs text-slate-500">
                 Enter the Alumni Desk PIN to view live check-ins, structured pre-reg details, scan passes, and export Excel.
               </p>
@@ -445,7 +445,7 @@ export default function AlumniAdminDashboard({ onBack }) {
                 setPinErr('');
               }}
               placeholder="Enter PIN (2027)"
-              className="w-full px-4 py-3 rounded-xl bg-[#F6F3EC] text-center text-sm font-medium tracking-widest text-[#141821] focus:outline-none focus:ring-2 focus:ring-[#C6972C]"
+              className="w-full px-4 py-3 rounded-xl bg-[#F6F3EC] text-center text-sm font-medium tracking-widest text-[#000044] focus:outline-none focus:ring-2 focus:ring-[#C6972C]"
               autoFocus
             />
             {pinErr && <p className="text-xs font-medium text-rose-600">{pinErr}</p>}
@@ -466,7 +466,7 @@ export default function AlumniAdminDashboard({ onBack }) {
                 type="button"
                 onClick={() => setTab('checkedin')}
                 className={`px-4 py-2 rounded-xl text-xs font-semibold cursor-pointer transition-colors ${
-                  tab === 'checkedin' ? 'bg-white text-[#141821] shadow-2xs' : 'text-slate-600 hover:text-[#141821]'
+                  tab === 'checkedin' ? 'bg-white text-[#000044] shadow-2xs' : 'text-slate-600 hover:text-[#000044]'
                 }`}
               >
                 Live Check-Ins ({checkins.length})
@@ -475,10 +475,10 @@ export default function AlumniAdminDashboard({ onBack }) {
                 type="button"
                 onClick={() => setTab('prereg_details')}
                 className={`px-4 py-2 rounded-xl text-xs font-semibold flex items-center gap-1.5 cursor-pointer transition-colors ${
-                  tab === 'prereg_details' ? 'bg-white text-[#141821] shadow-2xs' : 'text-slate-600 hover:text-[#141821]'
+                  tab === 'prereg_details' ? 'bg-white text-[#000044] shadow-2xs' : 'text-slate-600 hover:text-[#000044]'
                 }`}
               >
-                <FileSpreadsheet className="w-3.5 h-3.5 text-[#1D4ED8]" />
+                <FileSpreadsheet className="w-3.5 h-3.5 text-[#000044]" />
                 <span>Pre-Reg Data Details ({PREREGISTERED_ALUMNI.length})</span>
               </button>
             </div>
@@ -492,7 +492,7 @@ export default function AlumniAdminDashboard({ onBack }) {
                     <span>Checked-In</span>
                     <CheckCircle2 className="w-4 h-4 text-emerald-600" />
                   </div>
-                  <div className="text-2xl font-semibold text-[#141821] mt-2">{stats.checkedIn}</div>
+                  <div className="text-2xl font-semibold text-[#000044] mt-2">{stats.checkedIn}</div>
                   <div className="text-[11px] text-slate-500 mt-0.5">of {stats.totalPreReg} invited</div>
                 </div>
 
@@ -510,7 +510,7 @@ export default function AlumniAdminDashboard({ onBack }) {
                     <span>Platinum Tier</span>
                     <Crown className="w-4 h-4 text-slate-700" />
                   </div>
-                  <div className="text-2xl font-semibold text-[#141821] mt-2">{stats.platChecked}</div>
+                  <div className="text-2xl font-semibold text-[#000044] mt-2">{stats.platChecked}</div>
                   <div className="text-[11px] text-slate-500 mt-0.5">{stats.platMaster} in master list</div>
                 </div>
 
@@ -526,7 +526,7 @@ export default function AlumniAdminDashboard({ onBack }) {
 
               <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
                 <div className="rounded-2xl p-5 bg-white shadow-2xs space-y-3">
-                  <h2 className="text-sm font-semibold text-[#1D4ED8]">
+                  <h2 className="text-sm font-semibold text-[#000044]">
                     Course Breakdown (Checked-In)
                   </h2>
                   {courseBreakdown.length === 0 ? (
@@ -544,7 +544,7 @@ export default function AlumniAdminDashboard({ onBack }) {
                             </div>
                             <div className="h-2 rounded-full bg-[#F6F3EC] overflow-hidden">
                               <div
-                                className="h-full rounded-full bg-gradient-to-r from-[#1D4ED8] to-[#C6972C]"
+                                className="h-full rounded-full bg-gradient-to-r from-[#000044] to-[#C6972C]"
                                 style={{ width: `${pct}%` }}
                               />
                             </div>
@@ -564,7 +564,7 @@ export default function AlumniAdminDashboard({ onBack }) {
                         value={search}
                         onChange={(e) => setSearch(e.target.value)}
                         placeholder="Search name, mobile, course, or pass ID..."
-                        className="w-full pl-9 pr-3 py-2 rounded-xl bg-[#F6F3EC] text-xs text-[#141821] focus:outline-none focus:ring-1 focus:ring-[#C6972C]"
+                        className="w-full pl-9 pr-3 py-2 rounded-xl bg-[#F6F3EC] text-xs text-[#000044] focus:outline-none focus:ring-1 focus:ring-[#C6972C]"
                       />
                     </div>
                     <div className="flex items-center gap-1.5">
@@ -575,7 +575,7 @@ export default function AlumniAdminDashboard({ onBack }) {
                           onClick={() => setTierFilter(t)}
                           className={`px-2.5 py-1.5 rounded-lg text-[11px] font-medium cursor-pointer ${
                             tierFilter === t
-                              ? 'bg-[#141821] text-white'
+                              ? 'bg-[#000044] text-white'
                               : 'bg-[#F6F3EC] text-slate-600'
                           }`}
                         >
@@ -594,7 +594,7 @@ export default function AlumniAdminDashboard({ onBack }) {
                       displayedRows.map((r) => (
                         <div key={r.id || r.passCode} className="py-2.5 flex items-center justify-between gap-3 text-xs">
                           <div className="min-w-0">
-                            <div className="font-semibold text-[#141821] flex items-center gap-2">
+                            <div className="font-semibold text-[#000044] flex items-center gap-2">
                               <span className="truncate">{r.name}</span>
                               <span className="font-mono text-[10px] text-slate-400 shrink-0">{r.passCode}</span>
                             </div>
@@ -608,7 +608,7 @@ export default function AlumniAdminDashboard({ onBack }) {
                             <span
                               className={`px-2.5 py-0.5 rounded-full text-[10px] font-semibold uppercase ${
                                 r.category === 'Platinum'
-                                  ? 'bg-[#141821] text-white'
+                                  ? 'bg-[#000044] text-white'
                                   : 'bg-[#D4AF37] text-black'
                               }`}
                             >
@@ -639,14 +639,14 @@ export default function AlumniAdminDashboard({ onBack }) {
                   <div className="text-[10px] font-semibold uppercase tracking-wider text-slate-500">
                     Total Master Roster
                   </div>
-                  <div className="text-2xl font-semibold text-[#141821] mt-1.5">{preRegStats.total}</div>
+                  <div className="text-2xl font-semibold text-[#000044] mt-1.5">{preRegStats.total}</div>
                   <div className="text-[11px] text-slate-400">Across 5 course sheets</div>
                 </div>
                 <div className="rounded-2xl p-4 bg-white shadow-2xs">
                   <div className="text-[10px] font-semibold uppercase tracking-wider text-slate-500">
                     Platinum Invitees
                   </div>
-                  <div className="text-2xl font-semibold text-[#141821] mt-1.5">{preRegStats.platinum}</div>
+                  <div className="text-2xl font-semibold text-[#000044] mt-1.5">{preRegStats.platinum}</div>
                   <div className="text-[11px] text-slate-400">VIP Tier</div>
                 </div>
                 <div className="rounded-2xl p-4 bg-white shadow-2xs">
@@ -657,11 +657,11 @@ export default function AlumniAdminDashboard({ onBack }) {
                   <div className="text-[11px] text-slate-400">Honored Alumni</div>
                 </div>
                 <div className="rounded-2xl p-4 bg-white shadow-2xs">
-                  <div className="text-[10px] font-semibold uppercase tracking-wider text-[#1D4ED8] flex items-center justify-between">
+                  <div className="text-[10px] font-semibold uppercase tracking-wider text-[#000044] flex items-center justify-between">
                     <span>With Email ID</span>
                     <Mail className="w-3.5 h-3.5" />
                   </div>
-                  <div className="text-2xl font-semibold text-[#1D4ED8] mt-1.5">{preRegStats.withEmail}</div>
+                  <div className="text-2xl font-semibold text-[#000044] mt-1.5">{preRegStats.withEmail}</div>
                   <div className="text-[11px] text-slate-400">Ready for mail merge</div>
                 </div>
                 <div className="rounded-2xl p-4 bg-white shadow-2xs col-span-2 lg:col-span-1">
@@ -678,7 +678,7 @@ export default function AlumniAdminDashboard({ onBack }) {
               <div className="rounded-2xl bg-white p-5 shadow-2xs space-y-3">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div>
-                    <h2 className="text-sm font-semibold text-[#141821]">
+                    <h2 className="text-sm font-semibold text-[#000044]">
                       Course-Wise Pre-Registration Matrix
                     </h2>
                     <p className="text-xs text-slate-500">
@@ -689,7 +689,7 @@ export default function AlumniAdminDashboard({ onBack }) {
                     <button
                       type="button"
                       onClick={() => setCourseFilter('All')}
-                      className="text-xs font-semibold text-[#1D4ED8] hover:underline cursor-pointer"
+                      className="text-xs font-semibold text-[#000044] hover:underline cursor-pointer"
                     >
                       Show All Courses
                     </button>
@@ -706,11 +706,11 @@ export default function AlumniAdminDashboard({ onBack }) {
                         onClick={() => setCourseFilter(active ? 'All' : g.sheet)}
                         className={`text-left rounded-2xl p-3.5 transition-all cursor-pointer ${
                           active
-                            ? 'bg-[#141821] text-white shadow-md'
-                            : 'bg-[#F6F3EC] hover:bg-[#EAE5DA] text-[#141821]'
+                            ? 'bg-[#000044] text-white shadow-md'
+                            : 'bg-[#F6F3EC] hover:bg-[#EAE5DA] text-[#000044]'
                         }`}
                       >
-                        <div className={`text-[11px] font-semibold truncate ${active ? 'text-[#D4AF37]' : 'text-[#1D4ED8]'}`}>
+                        <div className={`text-[11px] font-semibold truncate ${active ? 'text-[#D4AF37]' : 'text-[#000044]'}`}>
                           {g.sheet}
                         </div>
                         <div className="text-xl font-semibold mt-1">{g.total}</div>
@@ -737,7 +737,7 @@ export default function AlumniAdminDashboard({ onBack }) {
                       value={search}
                       onChange={(e) => setSearch(e.target.value)}
                       placeholder="Filter by name, phone, email, course, pass ID, or status note..."
-                      className="w-full pl-9 pr-3 py-2 rounded-xl bg-[#F6F3EC] text-xs text-[#141821] focus:outline-none focus:ring-1 focus:ring-[#C6972C]"
+                      className="w-full pl-9 pr-3 py-2 rounded-xl bg-[#F6F3EC] text-xs text-[#000044] focus:outline-none focus:ring-1 focus:ring-[#C6972C]"
                     />
                   </div>
                   <div className="flex items-center gap-1.5">
@@ -748,7 +748,7 @@ export default function AlumniAdminDashboard({ onBack }) {
                         onClick={() => setTierFilter(t)}
                         className={`px-3 py-1.5 rounded-lg text-[11px] font-medium cursor-pointer ${
                           tierFilter === t
-                            ? 'bg-[#141821] text-white'
+                            ? 'bg-[#000044] text-white'
                             : 'bg-[#F6F3EC] text-slate-600'
                         }`}
                       >
@@ -759,7 +759,7 @@ export default function AlumniAdminDashboard({ onBack }) {
                 </div>
 
                 <div className="text-[11px] text-slate-500">
-                  Showing <strong className="text-[#141821]">{displayedRows.length}</strong> of {PREREGISTERED_ALUMNI.length} pre-registered alumni
+                  Showing <strong className="text-[#000044]">{displayedRows.length}</strong> of {PREREGISTERED_ALUMNI.length} pre-registered alumni
                   {courseFilter !== 'All' ? ` in ${courseFilter}` : ''}
                 </div>
 
@@ -782,17 +782,17 @@ export default function AlumniAdminDashboard({ onBack }) {
                           <td className="py-2.5 px-3 font-mono text-[11px] text-slate-500 whitespace-nowrap">
                             {r.passCode}
                           </td>
-                          <td className="py-2.5 px-3 font-semibold text-[#141821] whitespace-nowrap">
+                          <td className="py-2.5 px-3 font-semibold text-[#000044] whitespace-nowrap">
                             {r.name}
                           </td>
-                          <td className="py-2.5 px-3 text-[#1D4ED8] font-medium whitespace-nowrap">
+                          <td className="py-2.5 px-3 text-[#000044] font-medium whitespace-nowrap">
                             {r.course}
                           </td>
                           <td className="py-2.5 px-3 whitespace-nowrap">
                             <span
                               className={`px-2 py-0.5 rounded-full text-[10px] font-semibold uppercase ${
                                 r.category === 'Platinum'
-                                  ? 'bg-[#141821] text-white'
+                                  ? 'bg-[#000044] text-white'
                                   : 'bg-[#D4AF37] text-black'
                               }`}
                             >
@@ -836,14 +836,14 @@ export default function AlumniAdminDashboard({ onBack }) {
               <button
                 type="button"
                 onClick={() => setShowStandeeModal(false)}
-                className="p-1.5 rounded-lg text-slate-500 hover:text-[#141821] cursor-pointer"
+                className="p-1.5 rounded-lg text-slate-500 hover:text-[#000044] cursor-pointer"
               >
                 <X className="w-4 h-4" />
               </button>
             </div>
 
             <div className="space-y-1">
-              <h3 className="font-display text-2xl text-[#141821]">Mega Alumni Meet 2027</h3>
+              <h3 className="font-display text-2xl text-[#000044]">Mega Alumni Meet 2027</h3>
               <p className="text-xs text-slate-500">Scan at entrance to check in &amp; claim VIP pass</p>
             </div>
 
@@ -857,7 +857,7 @@ export default function AlumniAdminDashboard({ onBack }) {
               <button
                 type="button"
                 onClick={() => window.print()}
-                className="flex-1 py-2.5 rounded-xl bg-white hover:bg-[#EAE5DA] text-xs font-medium text-[#141821] flex items-center justify-center gap-1.5 cursor-pointer"
+                className="flex-1 py-2.5 rounded-xl bg-white hover:bg-[#EAE5DA] text-xs font-medium text-[#000044] flex items-center justify-center gap-1.5 cursor-pointer"
               >
                 <Printer className="w-3.5 h-3.5" />
                 <span>Print</span>
@@ -886,13 +886,13 @@ export default function AlumniAdminDashboard({ onBack }) {
             className="w-full max-w-md rounded-3xl bg-[#F6F3EC] p-6 space-y-4 shadow-2xl"
           >
             <div className="flex items-center justify-between">
-              <span className="text-[11px] uppercase tracking-[0.2em] text-[#1D4ED8] font-semibold">
+              <span className="text-[11px] uppercase tracking-[0.2em] text-[#000044] font-semibold">
                 Gate &amp; Lunch QR Scanner
               </span>
               <button
                 type="button"
                 onClick={() => setShowScannerModal(false)}
-                className="p-1.5 rounded-lg text-slate-500 hover:text-[#141821] cursor-pointer"
+                className="p-1.5 rounded-lg text-slate-500 hover:text-[#000044] cursor-pointer"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -905,10 +905,10 @@ export default function AlumniAdminDashboard({ onBack }) {
             {scanResult && (
               <div className="rounded-2xl bg-white p-4 space-y-1.5 shadow-2xs">
                 <div className="flex items-center justify-between">
-                  <span className="text-sm font-semibold text-[#141821]">{scanResult.name}</span>
+                  <span className="text-sm font-semibold text-[#000044]">{scanResult.name}</span>
                   <span
                     className={`px-2.5 py-0.5 rounded-full text-[10px] font-semibold uppercase ${
-                      scanResult.category === 'Platinum' ? 'bg-[#141821] text-white' : 'bg-[#D4AF37] text-black'
+                      scanResult.category === 'Platinum' ? 'bg-[#000044] text-white' : 'bg-[#D4AF37] text-black'
                     }`}
                   >
                     {scanResult.category}
@@ -929,7 +929,7 @@ export default function AlumniAdminDashboard({ onBack }) {
                   setScanError('');
                 }}
                 placeholder="Or enter Pass ID (e.g. IMS-PLT-001)"
-                className="flex-1 px-3 py-2 rounded-xl bg-white text-xs text-[#141821] focus:outline-none focus:ring-1 focus:ring-[#C6972C]"
+                className="flex-1 px-3 py-2 rounded-xl bg-white text-xs text-[#000044] focus:outline-none focus:ring-1 focus:ring-[#C6972C]"
               />
               <button
                 type="submit"

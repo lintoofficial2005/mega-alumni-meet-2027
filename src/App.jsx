@@ -90,7 +90,7 @@ export default function App() {
   if (isBooting) {
     return (
       <div className="min-h-screen bg-[#F6F3EC] flex flex-col items-center justify-center px-6 relative overflow-hidden">
-        <div className="w-72 h-72 rounded-full bg-[#1D4ED8]/10 blur-3xl absolute pointer-events-none" />
+        <div className="w-72 h-72 rounded-full bg-[#000044]/10 blur-3xl absolute pointer-events-none" />
         <div className="relative flex flex-col items-center space-y-6">
           <img
             src="/logos/ims-ucc.png"
@@ -98,15 +98,15 @@ export default function App() {
             className="h-24 sm:h-28 w-auto object-contain"
           />
           <div className="text-center space-y-1">
-            <p className="text-[10px] font-semibold uppercase tracking-[0.28em] text-[#1D4ED8]">
+            <p className="text-[10px] font-semibold uppercase tracking-[0.28em] text-[#000044]">
               Alumni Relations Cell
             </p>
-            <h2 className="font-display text-2xl sm:text-3xl font-normal text-[#141821]">
+            <h2 className="font-display text-2xl sm:text-3xl font-normal text-[#000044]">
               Mega Alumni Meet <span className="text-[#B5861D]">2027</span>
             </h2>
           </div>
-          <div className="w-48 h-0.5 bg-[#141821]/10 rounded-full overflow-hidden">
-            <div className="h-full bg-gradient-to-r from-[#1D4ED8] via-[#C6972C] to-[#D4AF37] animate-load-bar" />
+          <div className="w-48 h-0.5 bg-[#000044]/10 rounded-full overflow-hidden">
+            <div className="h-full bg-gradient-to-r from-[#000044] via-[#C6972C] to-[#D4AF37] animate-load-bar" />
           </div>
         </div>
       </div>
@@ -237,7 +237,7 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen bg-[#F6F3EC] text-[#141821] flex flex-col">
+    <div className="min-h-screen bg-[#F6F3EC] text-[#000044] flex flex-col">
       {/* Hi-Res Institutional Masthead directly on Oatmeal White */}
       <header className="bg-[#F6F3EC] pt-5 pb-2">
         <div className="max-w-5xl mx-auto px-4">
@@ -266,7 +266,7 @@ export default function App() {
             <button
               type="button"
               onClick={() => setShowInlineGuide((v) => !v)}
-              className="text-[11px] font-medium text-slate-500 hover:text-[#141821] flex items-center gap-1 cursor-pointer transition-colors"
+              className="text-[11px] font-medium text-slate-500 hover:text-[#000044] flex items-center gap-1 cursor-pointer transition-colors"
             >
               {showInlineGuide ? <EyeOff className="w-3 h-3" /> : <Eye className="w-3 h-3" />}
               <span>{showInlineGuide ? 'Hide Guide' : 'Show Guide'}</span>
@@ -274,7 +274,7 @@ export default function App() {
             <button
               type="button"
               onClick={() => setShowQrModal(true)}
-              className="text-[11px] font-semibold text-slate-600 hover:text-[#1D4ED8] flex items-center gap-1.5 cursor-pointer transition-colors"
+              className="text-[11px] font-semibold text-slate-600 hover:text-[#000044] flex items-center gap-1.5 cursor-pointer transition-colors"
             >
               <QrCode className="w-3 h-3" />
               <span>QR Standee</span>
@@ -294,7 +294,7 @@ export default function App() {
 
           {showInlineGuide && (
             <div className="pointer-events-none flex flex-wrap justify-end gap-3 text-[10px]">
-              <span className="text-[#1D4ED8] font-medium">↑ Printable Gate QR</span>
+              <span className="text-[#000044] font-medium">↑ Printable Gate QR</span>
               <span className="text-[#A17615] font-medium">↑ PIN: 2027 · Pre-Reg Details, Scanner, Delete &amp; Excel</span>
             </div>
           )}
@@ -302,10 +302,10 @@ export default function App() {
 
         {/* Editorial Title + Live Countdown */}
         <section className="text-center space-y-4 -mt-3">
-          <p className="text-[11px] font-semibold uppercase tracking-[0.26em] text-[#1D4ED8]">
+          <p className="text-[11px] font-semibold uppercase tracking-[0.26em] text-[#000044]">
             IMS Ghaziabad · Alumni Relations Cell
           </p>
-          <h1 className="font-display text-4xl sm:text-5xl font-normal text-[#141821] tracking-tight">
+          <h1 className="font-display text-4xl sm:text-5xl font-normal text-[#000044] tracking-tight">
             Mega Alumni Meet <span className="text-[#B5861D]">2027</span>
           </h1>
           <p className="text-xs sm:text-sm text-slate-600 font-normal">
@@ -347,8 +347,8 @@ export default function App() {
             <div className="max-w-xl mx-auto rounded-3xl bg-white p-6 space-y-4 shadow-xs">
               <div className="flex items-center justify-between gap-3">
                 <div className="flex items-center gap-2">
-                  <Users className="w-4 h-4 text-[#1D4ED8]" />
-                  <span className="text-xs font-semibold text-[#141821]">
+                  <Users className="w-4 h-4 text-[#000044]" />
+                  <span className="text-xs font-semibold text-[#000044]">
                     {batchmatesPreview.length > 0
                       ? `On Campus Today (${confirmedPass.course})`
                       : 'Batchmates Wall'}
@@ -378,7 +378,7 @@ export default function App() {
                       className="rounded-xl bg-[#F6F3EC] px-3.5 py-2.5 flex items-center justify-between gap-2"
                     >
                       <div className="min-w-0">
-                        <div className="text-xs font-medium text-[#141821] truncate">{b.name}</div>
+                        <div className="text-xs font-medium text-[#000044] truncate">{b.name}</div>
                         <div className="text-[11px] text-slate-500 truncate">
                           {b.course}{b.batchYear ? ` · ${b.batchYear}` : ''}
                         </div>
@@ -413,7 +413,7 @@ export default function App() {
                 className={`pb-2 cursor-pointer transition-colors ${
                   mode === 'prereg'
                     ? 'text-[#A17615] border-b-2 border-[#C6972C]'
-                    : 'text-slate-500 hover:text-[#141821]'
+                    : 'text-slate-500 hover:text-[#000044]'
                 }`}
               >
                 Pre-Registered Check-In
@@ -429,7 +429,7 @@ export default function App() {
                 className={`pb-2 cursor-pointer transition-colors ${
                   mode === 'walkin'
                     ? 'text-[#A17615] border-b-2 border-[#C6972C]'
-                    : 'text-slate-500 hover:text-[#141821]'
+                    : 'text-slate-500 hover:text-[#000044]'
                 }`}
               >
                 Walk-In / New Entry
@@ -439,7 +439,7 @@ export default function App() {
             {mode === 'prereg' && !selectedAlum ? (
               <div className="rounded-3xl bg-white p-7 sm:p-9 space-y-6 shadow-sm">
                 <div className="space-y-1.5 text-center">
-                  <h2 className="font-display text-2xl font-normal text-[#141821]">
+                  <h2 className="font-display text-2xl font-normal text-[#000044]">
                     Welcome Back
                   </h2>
                   <p className="text-xs text-slate-500 font-normal">
@@ -453,7 +453,7 @@ export default function App() {
                     value={lookupQuery}
                     onChange={(e) => handleLookupChange(e.target.value)}
                     placeholder="Mobile number or full name"
-                    className="w-full bg-transparent text-base font-medium text-[#141821] tracking-wide focus:outline-none placeholder:text-slate-400"
+                    className="w-full bg-transparent text-base font-medium text-[#000044] tracking-wide focus:outline-none placeholder:text-slate-400"
                     autoFocus
                   />
                 </div>
@@ -473,7 +473,7 @@ export default function App() {
                       <div className="text-[10px] uppercase tracking-[0.18em] text-[#9A6F10] font-semibold">
                         Already Checked In
                       </div>
-                      <div className="text-sm font-semibold text-[#141821] mt-0.5">
+                      <div className="text-sm font-semibold text-[#000044] mt-0.5">
                         View {existingPassMatch.name}&apos;s {existingPassMatch.category} Pass
                       </div>
                     </div>
@@ -491,7 +491,7 @@ export default function App() {
                         className="w-full text-left p-4 rounded-2xl bg-[#F6F3EC] hover:bg-[#EDE8DC] flex items-center justify-between gap-4 cursor-pointer transition-colors"
                       >
                         <div>
-                          <div className="font-semibold text-sm text-[#141821] flex items-center gap-2">
+                          <div className="font-semibold text-sm text-[#000044] flex items-center gap-2">
                             <span>{m.name}</span>
                             {m.category === 'Platinum' ? (
                               <Crown className="w-3.5 h-3.5 text-slate-700" />
@@ -500,7 +500,7 @@ export default function App() {
                             )}
                           </div>
                           <div className="text-xs text-slate-500 mt-0.5">
-                            <span className="text-[#1D4ED8] font-semibold">{m.course}</span> · {m.category} · {maskPhone(m.phone)}
+                            <span className="text-[#000044] font-semibold">{m.course}</span> · {m.category} · {maskPhone(m.phone)}
                           </div>
                         </div>
                         <ArrowRight className="w-4 h-4 text-[#A17615] shrink-0" />
@@ -537,7 +537,7 @@ export default function App() {
                   <button
                     type="button"
                     onClick={() => handleLookupChange('9650002538')}
-                    className="px-3 py-1 rounded-lg bg-[#F6F3EC] hover:bg-[#EAE5DA] text-[11px] text-[#141821] font-medium cursor-pointer"
+                    className="px-3 py-1 rounded-lg bg-[#F6F3EC] hover:bg-[#EAE5DA] text-[11px] text-[#000044] font-medium cursor-pointer"
                   >
                     Platinum (Saurabh)
                   </button>
@@ -562,7 +562,7 @@ export default function App() {
                         ? `${selectedAlum.category} Tier (Verified) · ${selectedAlum.passCode}`
                         : `Auto Tier: ${resolvedCategory} ${batchYear ? `(Batch ${batchYear})` : '(By Passing Year)'}`}
                     </div>
-                    <div className="text-lg font-semibold text-[#141821]">
+                    <div className="text-lg font-semibold text-[#000044]">
                       {selectedAlum ? selectedAlum.name : 'Walk-In Check-In'}
                     </div>
                   </div>
@@ -570,7 +570,7 @@ export default function App() {
                     <button
                       type="button"
                       onClick={() => setSelectedAlum(null)}
-                      className="text-xs text-slate-500 hover:text-[#141821] cursor-pointer"
+                      className="text-xs text-slate-500 hover:text-[#000044] cursor-pointer"
                     >
                       Change
                     </button>
@@ -585,7 +585,7 @@ export default function App() {
                       value={name}
                       onChange={(e) => setName(e.target.value)}
                       placeholder="Your full name"
-                      className="w-full px-3.5 py-2.5 rounded-xl bg-[#F6F3EC] text-[#141821] focus:outline-none focus:ring-1 focus:ring-[#C6972C]"
+                      className="w-full px-3.5 py-2.5 rounded-xl bg-[#F6F3EC] text-[#000044] focus:outline-none focus:ring-1 focus:ring-[#C6972C]"
                       required
                     />
                   </div>
@@ -596,7 +596,7 @@ export default function App() {
                       value={phone}
                       onChange={(e) => setPhone(e.target.value)}
                       placeholder="10-digit mobile"
-                      className="w-full px-3.5 py-2.5 rounded-xl bg-[#F6F3EC] text-[#141821] focus:outline-none focus:ring-1 focus:ring-[#C6972C]"
+                      className="w-full px-3.5 py-2.5 rounded-xl bg-[#F6F3EC] text-[#000044] focus:outline-none focus:ring-1 focus:ring-[#C6972C]"
                       required
                     />
                   </div>
@@ -605,7 +605,7 @@ export default function App() {
                     <select
                       value={course}
                       onChange={(e) => setCourse(e.target.value)}
-                      className="w-full px-3.5 py-2.5 rounded-xl bg-[#F6F3EC] text-[#141821] focus:outline-none focus:ring-1 focus:ring-[#1D4ED8]"
+                      className="w-full px-3.5 py-2.5 rounded-xl bg-[#F6F3EC] text-[#000044] focus:outline-none focus:ring-1 focus:ring-[#000044]"
                     >
                       {COURSES.map((c) => (
                         <option key={c} value={c}>{c}</option>
@@ -624,7 +624,7 @@ export default function App() {
                       value={batchYear}
                       onChange={(e) => setBatchYear(e.target.value)}
                       placeholder="e.g. 2012"
-                      className="w-full px-3.5 py-2.5 rounded-xl bg-[#F6F3EC] text-[#141821] focus:outline-none focus:ring-1 focus:ring-[#C6972C]"
+                      className="w-full px-3.5 py-2.5 rounded-xl bg-[#F6F3EC] text-[#000044] focus:outline-none focus:ring-1 focus:ring-[#C6972C]"
                       required={!selectedAlum}
                     />
                   </div>
@@ -635,7 +635,7 @@ export default function App() {
                       value={companyRole}
                       onChange={(e) => setCompanyRole(e.target.value)}
                       placeholder="e.g. Director, Acme Tech"
-                      className="w-full px-3.5 py-2.5 rounded-xl bg-[#F6F3EC] text-[#141821] focus:outline-none focus:ring-1 focus:ring-[#C6972C]"
+                      className="w-full px-3.5 py-2.5 rounded-xl bg-[#F6F3EC] text-[#000044] focus:outline-none focus:ring-1 focus:ring-[#C6972C]"
                     />
                   </div>
                 </div>
@@ -643,7 +643,7 @@ export default function App() {
                 {/* Spouse Entry */}
                 <div className="rounded-2xl bg-[#F6F3EC] p-4 space-y-3">
                   <div className="flex items-center justify-between gap-3">
-                    <span className="text-xs font-medium text-[#141821]">
+                    <span className="text-xs font-medium text-[#000044]">
                       Attending with Spouse?
                     </span>
                     <button
@@ -664,7 +664,7 @@ export default function App() {
                       value={spouseName}
                       onChange={(e) => setSpouseName(e.target.value)}
                       placeholder="Spouse's Full Name"
-                      className="w-full px-3.5 py-2.5 rounded-xl bg-white text-xs text-[#141821] focus:outline-none focus:ring-1 focus:ring-[#C6972C]"
+                      className="w-full px-3.5 py-2.5 rounded-xl bg-white text-xs text-[#000044] focus:outline-none focus:ring-1 focus:ring-[#C6972C]"
                     />
                   )}
                 </div>
@@ -677,7 +677,7 @@ export default function App() {
                   type="submit"
                   className={`w-full py-3.5 rounded-2xl font-semibold text-sm flex items-center justify-center gap-2 cursor-pointer transition-colors shadow-sm ${
                     resolvedCategory === 'Platinum'
-                      ? 'bg-[#141821] hover:bg-[#232938] text-white'
+                      ? 'bg-[#000044] hover:bg-[#000066] text-white'
                       : 'bg-[#D4AF37] hover:bg-[#C6972C] text-black'
                   }`}
                 >
@@ -697,11 +697,11 @@ export default function App() {
             </div>
             <div className="flex flex-wrap items-center justify-center gap-2 text-[11px] text-slate-700">
               <span className="px-2.5 py-1 rounded-lg bg-[#F6F3EC] font-medium">1. Mobile / Name Lookup</span>
-              <ArrowRight className="w-3.5 h-3.5 text-[#1D4ED8]" />
+              <ArrowRight className="w-3.5 h-3.5 text-[#000044]" />
               <span className="px-2.5 py-1 rounded-lg bg-[#F6F3EC] font-medium">2. Auto Platinum / Gold + Spouse</span>
               <ArrowRight className="w-3.5 h-3.5 text-[#C6972C]" />
               <span className="px-2.5 py-1 rounded-lg bg-[#F6F3EC] font-medium">3. VIP QR Pass &amp; Batchmates</span>
-              <ArrowRight className="w-3.5 h-3.5 text-[#1D4ED8]" />
+              <ArrowRight className="w-3.5 h-3.5 text-[#000044]" />
               <span className="px-2.5 py-1 rounded-lg bg-[#F6F3EC] font-medium">4. Host Desk (Pre-Reg, Scan &amp; Excel)</span>
             </div>
           </section>
@@ -710,10 +710,10 @@ export default function App() {
         {/* Grounded Event-Day Flow Strip */}
         <section className="max-w-3xl mx-auto pt-2 grid grid-cols-1 sm:grid-cols-3 gap-4 text-center sm:text-left">
           <div className="rounded-2xl bg-white p-4 space-y-1 shadow-2xs">
-            <div className="text-[10px] font-semibold uppercase tracking-[0.2em] text-[#1D4ED8]">
+            <div className="text-[10px] font-semibold uppercase tracking-[0.2em] text-[#000044]">
               11:00 AM · Welcome
             </div>
-            <div className="text-xs font-semibold text-[#141821]">Gate Check-In &amp; Kit</div>
+            <div className="text-xs font-semibold text-[#000044]">Gate Check-In &amp; Kit</div>
             <div className="text-[11px] text-slate-500">
               Show your Platinum or Gold pass at the Main Welcome Desk.
             </div>
@@ -722,16 +722,16 @@ export default function App() {
             <div className="text-[10px] font-semibold uppercase tracking-[0.2em] text-[#A17615]">
               12:00 PM · Gala
             </div>
-            <div className="text-xs font-semibold text-[#141821]">Alumni Felicitation</div>
+            <div className="text-xs font-semibold text-[#000044]">Alumni Felicitation</div>
             <div className="text-[11px] text-slate-500">
               Reunion addresses, batch memories &amp; campus tour.
             </div>
           </div>
           <div className="rounded-2xl bg-white p-4 space-y-1 shadow-2xs">
-            <div className="text-[10px] font-semibold uppercase tracking-[0.2em] text-[#1D4ED8]">
+            <div className="text-[10px] font-semibold uppercase tracking-[0.2em] text-[#000044]">
               01:30 PM · Hospitality
             </div>
-            <div className="text-xs font-semibold text-[#141821]">Gala Lunch (With Spouse)</div>
+            <div className="text-xs font-semibold text-[#000044]">Gala Lunch (With Spouse)</div>
             <div className="text-[11px] text-slate-500">
               Complimentary lunch &amp; networking at IMS Ghaziabad, NH-9.
             </div>
@@ -760,13 +760,13 @@ export default function App() {
               <button
                 type="button"
                 onClick={() => setShowQrModal(false)}
-                className="p-1.5 rounded-lg text-slate-500 hover:text-[#141821] cursor-pointer"
+                className="p-1.5 rounded-lg text-slate-500 hover:text-[#000044] cursor-pointer"
               >
                 <X className="w-4 h-4" />
               </button>
             </div>
             <div className="space-y-1">
-              <h3 className="font-display text-2xl text-[#141821]">Mega Alumni Meet 2027</h3>
+              <h3 className="font-display text-2xl text-[#000044]">Mega Alumni Meet 2027</h3>
               <p className="text-xs text-slate-500">Scan to open check-in &amp; claim your VIP pass</p>
             </div>
             <div className="inline-block bg-white p-4 rounded-2xl shadow-md">

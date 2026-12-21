@@ -49,7 +49,7 @@ export default function AlumniPassCard({ record, onShuffleGreeting, onEditDetail
           Welcome Back, {record.name.split(' ')[0]}
         </p>
         <div className="flex items-center justify-center gap-2">
-          <p className="font-display italic text-lg sm:text-xl text-[#141821] leading-relaxed">
+          <p className="font-display italic text-lg sm:text-xl text-[#000044] leading-relaxed">
             &ldquo;{record.greeting}&rdquo;
           </p>
           {onShuffleGreeting && (
@@ -69,7 +69,7 @@ export default function AlumniPassCard({ record, onShuffleGreeting, onEditDetail
       <div className="relative">
         <div
           className={`pointer-events-none absolute -inset-3 rounded-[2rem] blur-2xl animate-impact-glow ${
-            isPlatinum ? 'bg-[#1D4ED8]/15' : 'bg-[#D4AF37]/20'
+            isPlatinum ? 'bg-[#000044]/15' : 'bg-[#D4AF37]/20'
           }`}
         />
 
@@ -212,7 +212,7 @@ export default function AlumniPassCard({ record, onShuffleGreeting, onEditDetail
           <button
             type="button"
             onClick={onEditDetails}
-            className="px-5 py-2.5 rounded-xl bg-[#EAE5DA] hover:bg-[#DFD9CC] text-[#141821] text-xs font-medium cursor-pointer transition-colors"
+            className="px-5 py-2.5 rounded-xl bg-[#EAE5DA] hover:bg-[#DFD9CC] text-[#000044] text-xs font-medium cursor-pointer transition-colors"
           >
             New Check-In
           </button>
