@@ -37,22 +37,22 @@ export default function BatchmatesWall({
   }, [list, courseFilter, search]);
 
   return (
-    <div className="min-h-screen bg-[#F6F3EC] text-[#000044] flex flex-col">
-      <header className="bg-[#F6F3EC]/95 backdrop-blur-md px-4 sm:px-8 py-4 sticky top-0 z-20">
+    <div className="min-h-screen bg-[#F0F8FF] text-[#000044] flex flex-col">
+      <header className="bg-[#F0F8FF]/95 backdrop-blur-md px-4 sm:px-8 py-4 sticky top-0 z-20">
         <div className="max-w-4xl mx-auto flex items-center justify-between gap-3">
           <div>
             <div className="text-[10px] font-semibold uppercase tracking-[0.2em] text-[#000044]">
               IMS Ghaziabad · On Campus Today
             </div>
             <h1 className="font-display text-2xl font-normal text-[#000044]">
-              Checked-In <span className="text-[#A17615]">Batchmates</span>
+              Checked-In <span className="text-[#000044]">Batchmates</span>
             </h1>
           </div>
 
           <button
             type="button"
             onClick={onBack}
-            className="px-4 py-2 rounded-xl bg-[#EAE5DA] hover:bg-[#DFD9CC] text-xs font-medium text-[#000044] flex items-center gap-1.5 cursor-pointer"
+            className="px-4 py-2 rounded-xl bg-[#E1EEF9] hover:bg-[#D3E5F7] text-xs font-medium text-[#000044] flex items-center gap-1.5 cursor-pointer"
           >
             <ArrowLeft className="w-3.5 h-3.5" />
             <span>Back</span>
@@ -86,13 +86,13 @@ export default function BatchmatesWall({
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Search name, batch, company..."
-              className="w-full pl-9 pr-3 py-2 rounded-xl bg-white text-xs text-[#000044] focus:outline-none focus:ring-1 focus:ring-[#C6972C] shadow-2xs"
+              className="w-full pl-9 pr-3 py-2 rounded-xl bg-white text-xs text-[#000044] focus:outline-none focus:ring-1 focus:ring-[#000044] shadow-2xs"
             />
           </div>
         </div>
 
         {filtered.length === 0 ? (
-          <div className="rounded-3xl bg-white p-12 text-center space-y-2 shadow-xs">
+          <div className="rounded-3xl liquid-glass p-12 text-center space-y-2 shadow-xs">
             <Users className="w-7 h-7 text-slate-400 mx-auto" />
             <p className="text-sm text-slate-500">
               No checked-in alumni match this filter yet.
@@ -105,7 +105,7 @@ export default function BatchmatesWall({
               return (
                 <div
                   key={r.id || r.passCode}
-                  className="rounded-2xl bg-white p-4 flex items-center justify-between gap-3 shadow-2xs"
+                  className="rounded-2xl liquid-glass p-4 flex items-center justify-between gap-3 shadow-2xs"
                 >
                   <div>
                     <div className="text-sm font-medium text-[#000044] flex items-center gap-2">

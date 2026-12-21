@@ -177,7 +177,7 @@ export default function AlumniAdminDashboard({ onBack }) {
     canvas.height = H;
 
     img.onload = () => {
-      ctx.fillStyle = '#F6F3EC';
+      ctx.fillStyle = '#F0F8FF';
       ctx.fillRect(0, 0, W, H);
       ctx.fillStyle = '#000044';
       ctx.fillRect(0, 0, W, 14);
@@ -345,15 +345,15 @@ export default function AlumniAdminDashboard({ onBack }) {
   const publicUrl = typeof window !== 'undefined' ? window.location.origin : 'https://mega-alumni-meet-2027.vercel.app';
 
   return (
-    <div className="min-h-screen bg-[#F6F3EC] text-[#000044] flex flex-col">
-      <header className="bg-[#F6F3EC]/95 backdrop-blur-md px-4 sm:px-8 py-4 sticky top-0 z-20">
+    <div className="min-h-screen bg-[#F0F8FF] text-[#000044] flex flex-col">
+      <header className="bg-[#F0F8FF]/95 backdrop-blur-md px-4 sm:px-8 py-4 sticky top-0 z-20">
         <div className="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-3">
           <div>
             <div className="text-[10px] font-semibold uppercase tracking-[0.2em] text-[#000044]">
               IMS Ghaziabad • Alumni Relations Cell
             </div>
             <h1 className="font-display text-2xl font-normal text-[#000044]">
-              Mega Alumni Meet <span className="text-[#B5861D]">2027</span> — Host Desk
+              Mega Alumni Meet <span className="text-[#000044]">2027</span> — Host Desk
             </h1>
           </div>
 
@@ -367,7 +367,7 @@ export default function AlumniAdminDashboard({ onBack }) {
                     setScanError('');
                     setShowScannerModal(true);
                   }}
-                  className="px-3 py-2 rounded-xl bg-white hover:bg-[#EAE5DA] text-[#000044] text-xs font-medium flex items-center gap-1.5 cursor-pointer shadow-2xs"
+                  className="px-3 py-2 rounded-xl bg-white hover:bg-[#E1EEF9] text-[#000044] text-xs font-medium flex items-center gap-1.5 cursor-pointer shadow-2xs"
                 >
                   <ScanLine className="w-3.5 h-3.5 text-[#000044]" />
                   <span>Scan Pass</span>
@@ -375,15 +375,15 @@ export default function AlumniAdminDashboard({ onBack }) {
                 <button
                   type="button"
                   onClick={() => setShowStandeeModal(true)}
-                  className="px-3 py-2 rounded-xl bg-white hover:bg-[#EAE5DA] text-[#000044] text-xs font-medium flex items-center gap-1.5 cursor-pointer shadow-2xs"
+                  className="px-3 py-2 rounded-xl bg-white hover:bg-[#E1EEF9] text-[#000044] text-xs font-medium flex items-center gap-1.5 cursor-pointer shadow-2xs"
                 >
-                  <QrCode className="w-3.5 h-3.5 text-[#B5861D]" />
+                  <QrCode className="w-3.5 h-3.5 text-[#000044]" />
                   <span>QR Standee</span>
                 </button>
                 <button
                   type="button"
                   onClick={handleExportExcel}
-                  className="px-3.5 py-2 rounded-xl bg-[#D4AF37] hover:bg-[#C6972C] text-black text-xs font-semibold flex items-center gap-1.5 cursor-pointer shadow-2xs"
+                  className="px-3.5 py-2 rounded-xl bg-[#000044] hover:bg-[#000066] text-white text-xs font-semibold flex items-center gap-1.5 cursor-pointer shadow-2xs"
                 >
                   <Download className="w-3.5 h-3.5" />
                   <span>Export Excel</span>
@@ -402,7 +402,7 @@ export default function AlumniAdminDashboard({ onBack }) {
                 <button
                   type="button"
                   onClick={handleLock}
-                  className="px-3 py-2 rounded-xl bg-[#EAE5DA] hover:bg-[#DFD9CC] text-[#000044] text-xs font-medium flex items-center gap-1.5 cursor-pointer"
+                  className="px-3 py-2 rounded-xl bg-[#E1EEF9] hover:bg-[#D3E5F7] text-[#000044] text-xs font-medium flex items-center gap-1.5 cursor-pointer"
                 >
                   <Unlock className="w-3.5 h-3.5" />
                   <span>Lock</span>
@@ -425,9 +425,9 @@ export default function AlumniAdminDashboard({ onBack }) {
         <main className="flex-1 flex items-center justify-center p-4">
           <form
             onSubmit={handleUnlock}
-            className="w-full max-w-sm rounded-3xl bg-white p-7 text-center space-y-4 shadow-sm"
+            className="w-full max-w-sm rounded-3xl liquid-glass p-7 text-center space-y-4 shadow-sm"
           >
-            <div className="w-12 h-12 rounded-2xl mx-auto bg-[#D4AF37]/15 flex items-center justify-center text-[#A17615]">
+            <div className="w-12 h-12 rounded-2xl mx-auto bg-[#D4AF37]/15 flex items-center justify-center text-[#000044]">
               <Lock className="w-6 h-6" />
             </div>
             <div className="space-y-1">
@@ -445,13 +445,13 @@ export default function AlumniAdminDashboard({ onBack }) {
                 setPinErr('');
               }}
               placeholder="Enter PIN (2027)"
-              className="w-full px-4 py-3 rounded-xl bg-[#F6F3EC] text-center text-sm font-medium tracking-widest text-[#000044] focus:outline-none focus:ring-2 focus:ring-[#C6972C]"
+              className="w-full px-4 py-3 rounded-xl bg-[#F0F8FF] text-center text-sm font-medium tracking-widest text-[#000044] focus:outline-none focus:ring-2 focus:ring-[#000044]"
               autoFocus
             />
             {pinErr && <p className="text-xs font-medium text-rose-600">{pinErr}</p>}
             <button
               type="submit"
-              className="w-full py-3 rounded-xl bg-[#D4AF37] hover:bg-[#C6972C] text-black text-xs font-semibold cursor-pointer"
+              className="w-full py-3 rounded-xl bg-[#000044] hover:bg-[#000066] text-white text-xs font-semibold cursor-pointer"
             >
               Unlock Dashboard
             </button>
@@ -461,7 +461,7 @@ export default function AlumniAdminDashboard({ onBack }) {
         <main className="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-8 py-6 space-y-6">
           {/* Primary Navigation Tabs inside Host Desk */}
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <div className="inline-flex gap-1.5 bg-[#EAE5DA] p-1.5 rounded-2xl">
+            <div className="inline-flex gap-1.5 bg-[#E1EEF9] p-1.5 rounded-2xl">
               <button
                 type="button"
                 onClick={() => setTab('checkedin')}
@@ -487,7 +487,7 @@ export default function AlumniAdminDashboard({ onBack }) {
           {tab === 'checkedin' ? (
             <>
               <div className="grid grid-cols-2 lg:grid-cols-4 gap-3.5">
-                <div className="rounded-2xl p-4 bg-white shadow-2xs">
+                <div className="rounded-2xl p-4 liquid-glass">
                   <div className="text-[11px] font-medium uppercase tracking-wider text-slate-500 flex items-center justify-between">
                     <span>Checked-In</span>
                     <CheckCircle2 className="w-4 h-4 text-emerald-600" />
@@ -496,16 +496,16 @@ export default function AlumniAdminDashboard({ onBack }) {
                   <div className="text-[11px] text-slate-500 mt-0.5">of {stats.totalPreReg} invited</div>
                 </div>
 
-                <div className="rounded-2xl p-4 bg-white shadow-2xs">
+                <div className="rounded-2xl p-4 liquid-glass">
                   <div className="text-[11px] font-medium uppercase tracking-wider text-slate-500 flex items-center justify-between">
                     <span>Total Lunch Plates</span>
-                    <Users className="w-4 h-4 text-[#B5861D]" />
+                    <Users className="w-4 h-4 text-[#000044]" />
                   </div>
-                  <div className="text-2xl font-semibold text-[#A17615] mt-2">{stats.headcount}</div>
+                  <div className="text-2xl font-semibold text-[#000044] mt-2">{stats.headcount}</div>
                   <div className="text-[11px] text-slate-500 mt-0.5">Includes {stats.spouses} spouses</div>
                 </div>
 
-                <div className="rounded-2xl p-4 bg-white shadow-2xs">
+                <div className="rounded-2xl p-4 liquid-glass">
                   <div className="text-[11px] font-medium uppercase tracking-wider text-slate-500 flex items-center justify-between">
                     <span>Platinum Tier</span>
                     <Crown className="w-4 h-4 text-slate-700" />
@@ -514,18 +514,18 @@ export default function AlumniAdminDashboard({ onBack }) {
                   <div className="text-[11px] text-slate-500 mt-0.5">{stats.platMaster} in master list</div>
                 </div>
 
-                <div className="rounded-2xl p-4 bg-white shadow-2xs">
-                  <div className="text-[11px] font-medium uppercase tracking-wider text-[#A17615] flex items-center justify-between">
+                <div className="rounded-2xl p-4 liquid-glass">
+                  <div className="text-[11px] font-medium uppercase tracking-wider text-[#000044] flex items-center justify-between">
                     <span>Gold Tier</span>
                     <Award className="w-4 h-4 text-[#C6972C]" />
                   </div>
-                  <div className="text-2xl font-semibold text-[#A17615] mt-2">{stats.goldChecked}</div>
+                  <div className="text-2xl font-semibold text-[#000044] mt-2">{stats.goldChecked}</div>
                   <div className="text-[11px] text-slate-500 mt-0.5">{stats.goldMaster} in master list</div>
                 </div>
               </div>
 
               <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-                <div className="rounded-2xl p-5 bg-white shadow-2xs space-y-3">
+                <div className="rounded-2xl p-5 liquid-glass space-y-3">
                   <h2 className="text-sm font-semibold text-[#000044]">
                     Course Breakdown (Checked-In)
                   </h2>
@@ -542,7 +542,7 @@ export default function AlumniAdminDashboard({ onBack }) {
                               <span>{item.label}</span>
                               <span className="text-slate-500">{item.count} ({pct}%)</span>
                             </div>
-                            <div className="h-2 rounded-full bg-[#F6F3EC] overflow-hidden">
+                            <div className="h-2 rounded-full bg-[#F0F8FF] overflow-hidden">
                               <div
                                 className="h-full rounded-full bg-gradient-to-r from-[#000044] to-[#C6972C]"
                                 style={{ width: `${pct}%` }}
@@ -555,7 +555,7 @@ export default function AlumniAdminDashboard({ onBack }) {
                   )}
                 </div>
 
-                <div className="lg:col-span-2 rounded-2xl p-5 bg-white shadow-2xs space-y-4">
+                <div className="lg:col-span-2 rounded-2xl p-5 liquid-glass space-y-4">
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <div className="relative flex-1 min-w-[200px]">
                       <Search className="w-3.5 h-3.5 absolute left-3 top-2.5 text-slate-400" />
@@ -564,7 +564,7 @@ export default function AlumniAdminDashboard({ onBack }) {
                         value={search}
                         onChange={(e) => setSearch(e.target.value)}
                         placeholder="Search name, mobile, course, or pass ID..."
-                        className="w-full pl-9 pr-3 py-2 rounded-xl bg-[#F6F3EC] text-xs text-[#000044] focus:outline-none focus:ring-1 focus:ring-[#C6972C]"
+                        className="w-full pl-9 pr-3 py-2 rounded-xl bg-[#F0F8FF] text-xs text-[#000044] focus:outline-none focus:ring-1 focus:ring-[#000044]"
                       />
                     </div>
                     <div className="flex items-center gap-1.5">
@@ -576,7 +576,7 @@ export default function AlumniAdminDashboard({ onBack }) {
                           className={`px-2.5 py-1.5 rounded-lg text-[11px] font-medium cursor-pointer ${
                             tierFilter === t
                               ? 'bg-[#000044] text-white'
-                              : 'bg-[#F6F3EC] text-slate-600'
+                              : 'bg-[#F0F8FF] text-slate-600'
                           }`}
                         >
                           {t}
@@ -635,28 +635,28 @@ export default function AlumniAdminDashboard({ onBack }) {
             <div className="space-y-6">
               {/* Pre-Reg Summary KPIs */}
               <div className="grid grid-cols-2 lg:grid-cols-5 gap-3.5">
-                <div className="rounded-2xl p-4 bg-white shadow-2xs">
+                <div className="rounded-2xl p-4 liquid-glass">
                   <div className="text-[10px] font-semibold uppercase tracking-wider text-slate-500">
                     Total Master Roster
                   </div>
                   <div className="text-2xl font-semibold text-[#000044] mt-1.5">{preRegStats.total}</div>
                   <div className="text-[11px] text-slate-400">Across 5 course sheets</div>
                 </div>
-                <div className="rounded-2xl p-4 bg-white shadow-2xs">
+                <div className="rounded-2xl p-4 liquid-glass">
                   <div className="text-[10px] font-semibold uppercase tracking-wider text-slate-500">
                     Platinum Invitees
                   </div>
                   <div className="text-2xl font-semibold text-[#000044] mt-1.5">{preRegStats.platinum}</div>
                   <div className="text-[11px] text-slate-400">VIP Tier</div>
                 </div>
-                <div className="rounded-2xl p-4 bg-white shadow-2xs">
-                  <div className="text-[10px] font-semibold uppercase tracking-wider text-[#A17615]">
+                <div className="rounded-2xl p-4 liquid-glass">
+                  <div className="text-[10px] font-semibold uppercase tracking-wider text-[#000044]">
                     Gold Invitees
                   </div>
-                  <div className="text-2xl font-semibold text-[#A17615] mt-1.5">{preRegStats.gold}</div>
+                  <div className="text-2xl font-semibold text-[#000044] mt-1.5">{preRegStats.gold}</div>
                   <div className="text-[11px] text-slate-400">Honored Alumni</div>
                 </div>
-                <div className="rounded-2xl p-4 bg-white shadow-2xs">
+                <div className="rounded-2xl p-4 liquid-glass">
                   <div className="text-[10px] font-semibold uppercase tracking-wider text-[#000044] flex items-center justify-between">
                     <span>With Email ID</span>
                     <Mail className="w-3.5 h-3.5" />
@@ -664,7 +664,7 @@ export default function AlumniAdminDashboard({ onBack }) {
                   <div className="text-2xl font-semibold text-[#000044] mt-1.5">{preRegStats.withEmail}</div>
                   <div className="text-[11px] text-slate-400">Ready for mail merge</div>
                 </div>
-                <div className="rounded-2xl p-4 bg-white shadow-2xs col-span-2 lg:col-span-1">
+                <div className="rounded-2xl p-4 liquid-glass col-span-2 lg:col-span-1">
                   <div className="text-[10px] font-semibold uppercase tracking-wider text-amber-700 flex items-center justify-between">
                     <span>Missing/Short No.</span>
                     <Phone className="w-3.5 h-3.5" />
@@ -675,7 +675,7 @@ export default function AlumniAdminDashboard({ onBack }) {
               </div>
 
               {/* Course / Sheet Breakdown Matrix */}
-              <div className="rounded-2xl bg-white p-5 shadow-2xs space-y-3">
+              <div className="rounded-2xl liquid-glass p-5 shadow-2xs space-y-3">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div>
                     <h2 className="text-sm font-semibold text-[#000044]">
@@ -707,7 +707,7 @@ export default function AlumniAdminDashboard({ onBack }) {
                         className={`text-left rounded-2xl p-3.5 transition-all cursor-pointer ${
                           active
                             ? 'bg-[#000044] text-white shadow-md'
-                            : 'bg-[#F6F3EC] hover:bg-[#EAE5DA] text-[#000044]'
+                            : 'bg-[#F0F8FF] hover:bg-[#E1EEF9] text-[#000044]'
                         }`}
                       >
                         <div className={`text-[11px] font-semibold truncate ${active ? 'text-[#D4AF37]' : 'text-[#000044]'}`}>
@@ -728,7 +728,7 @@ export default function AlumniAdminDashboard({ onBack }) {
               </div>
 
               {/* Organized Detailed Pre-Reg Table */}
-              <div className="rounded-2xl bg-white p-5 shadow-2xs space-y-4">
+              <div className="rounded-2xl liquid-glass p-5 shadow-2xs space-y-4">
                 <div className="flex flex-wrap items-center justify-between gap-3">
                   <div className="relative flex-1 min-w-[220px]">
                     <Search className="w-3.5 h-3.5 absolute left-3 top-2.5 text-slate-400" />
@@ -737,7 +737,7 @@ export default function AlumniAdminDashboard({ onBack }) {
                       value={search}
                       onChange={(e) => setSearch(e.target.value)}
                       placeholder="Filter by name, phone, email, course, pass ID, or status note..."
-                      className="w-full pl-9 pr-3 py-2 rounded-xl bg-[#F6F3EC] text-xs text-[#000044] focus:outline-none focus:ring-1 focus:ring-[#C6972C]"
+                      className="w-full pl-9 pr-3 py-2 rounded-xl bg-[#F0F8FF] text-xs text-[#000044] focus:outline-none focus:ring-1 focus:ring-[#000044]"
                     />
                   </div>
                   <div className="flex items-center gap-1.5">
@@ -749,7 +749,7 @@ export default function AlumniAdminDashboard({ onBack }) {
                         className={`px-3 py-1.5 rounded-lg text-[11px] font-medium cursor-pointer ${
                           tierFilter === t
                             ? 'bg-[#000044] text-white'
-                            : 'bg-[#F6F3EC] text-slate-600'
+                            : 'bg-[#F0F8FF] text-slate-600'
                         }`}
                       >
                         {t}
@@ -765,7 +765,7 @@ export default function AlumniAdminDashboard({ onBack }) {
 
                 <div className="overflow-x-auto max-h-[520px] overflow-y-auto">
                   <table className="w-full text-left border-collapse text-xs">
-                    <thead className="sticky top-0 bg-[#F6F3EC] text-[10px] uppercase tracking-wider text-slate-600">
+                    <thead className="sticky top-0 bg-[#F0F8FF] text-[10px] uppercase tracking-wider text-slate-600">
                       <tr>
                         <th className="py-2.5 px-3 rounded-l-lg">Pass ID</th>
                         <th className="py-2.5 px-3">Alumni Name</th>
@@ -778,7 +778,7 @@ export default function AlumniAdminDashboard({ onBack }) {
                     </thead>
                     <tbody className="divide-y divide-slate-100">
                       {displayedRows.map((r) => (
-                        <tr key={r.id} className="hover:bg-[#FAF8F4]">
+                        <tr key={r.id} className="hover:bg-[#F5FAFF]">
                           <td className="py-2.5 px-3 font-mono text-[11px] text-slate-500 whitespace-nowrap">
                             {r.passCode}
                           </td>
@@ -827,10 +827,10 @@ export default function AlumniAdminDashboard({ onBack }) {
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-md rounded-3xl bg-[#F6F3EC] p-6 space-y-5 text-center shadow-2xl"
+            className="w-full max-w-md rounded-3xl bg-[#F0F8FF] p-6 space-y-5 text-center shadow-2xl"
           >
             <div className="flex items-center justify-between">
-              <span className="text-[11px] uppercase tracking-[0.2em] text-[#A17615] font-semibold">
+              <span className="text-[11px] uppercase tracking-[0.2em] text-[#000044] font-semibold">
                 Registration QR Standee
               </span>
               <button
@@ -857,7 +857,7 @@ export default function AlumniAdminDashboard({ onBack }) {
               <button
                 type="button"
                 onClick={() => window.print()}
-                className="flex-1 py-2.5 rounded-xl bg-white hover:bg-[#EAE5DA] text-xs font-medium text-[#000044] flex items-center justify-center gap-1.5 cursor-pointer"
+                className="flex-1 py-2.5 rounded-xl bg-white hover:bg-[#E1EEF9] text-xs font-medium text-[#000044] flex items-center justify-center gap-1.5 cursor-pointer"
               >
                 <Printer className="w-3.5 h-3.5" />
                 <span>Print</span>
@@ -883,7 +883,7 @@ export default function AlumniAdminDashboard({ onBack }) {
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-md rounded-3xl bg-[#F6F3EC] p-6 space-y-4 shadow-2xl"
+            className="w-full max-w-md rounded-3xl bg-[#F0F8FF] p-6 space-y-4 shadow-2xl"
           >
             <div className="flex items-center justify-between">
               <span className="text-[11px] uppercase tracking-[0.2em] text-[#000044] font-semibold">
@@ -903,7 +903,7 @@ export default function AlumniAdminDashboard({ onBack }) {
             {scanError && <p className="text-xs text-rose-600 text-center">{scanError}</p>}
 
             {scanResult && (
-              <div className="rounded-2xl bg-white p-4 space-y-1.5 shadow-2xs">
+              <div className="rounded-2xl liquid-glass p-4 space-y-1.5 shadow-2xs">
                 <div className="flex items-center justify-between">
                   <span className="text-sm font-semibold text-[#000044]">{scanResult.name}</span>
                   <span
@@ -929,7 +929,7 @@ export default function AlumniAdminDashboard({ onBack }) {
                   setScanError('');
                 }}
                 placeholder="Or enter Pass ID (e.g. IMS-PLT-001)"
-                className="flex-1 px-3 py-2 rounded-xl bg-white text-xs text-[#000044] focus:outline-none focus:ring-1 focus:ring-[#C6972C]"
+                className="flex-1 px-3 py-2 rounded-xl bg-white text-xs text-[#000044] focus:outline-none focus:ring-1 focus:ring-[#000044]"
               />
               <button
                 type="submit"
