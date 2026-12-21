@@ -63,7 +63,7 @@ export default function App() {
     return () => window.removeEventListener('hashchange', onHash);
   }, []);
 
-  const [mode, setMode] = useState('prereg'); // 'prereg' | 'walkin'
+  const [mode, setMode] = useState('prereg');
   const [lookupQuery, setLookupQuery] = useState('');
   const [matches, setMatches] = useState([]);
   const [existingPassMatch, setExistingPassMatch] = useState(null);
@@ -85,29 +85,28 @@ export default function App() {
   const [showQrModal, setShowQrModal] = useState(false);
   const [showInlineGuide, setShowInlineGuide] = useState(true);
 
-  // Auto-determined tier: Pre-reg uses dataset tier; Walk-in uses Batch Year (<= 2015 -> Platinum, >= 2016 -> Gold)
   const resolvedCategory = selectedAlum ? selectedAlum.category : inferTierFromBatchYear(batchYear);
 
   if (isBooting) {
     return (
-      <div className="min-h-screen bg-black flex flex-col items-center justify-center px-6 relative overflow-hidden">
-        <div className="w-72 h-72 rounded-full bg-[#1D4ED8]/20 blur-3xl absolute pointer-events-none" />
+      <div className="min-h-screen bg-[#F6F3EC] flex flex-col items-center justify-center px-6 relative overflow-hidden">
+        <div className="w-72 h-72 rounded-full bg-[#1D4ED8]/10 blur-3xl absolute pointer-events-none" />
         <div className="relative flex flex-col items-center space-y-6">
           <img
             src="/logos/ims-ucc.png"
             alt="IMS Ghaziabad"
-            className="h-24 sm:h-28 w-auto object-contain drop-shadow-2xl"
+            className="h-24 sm:h-28 w-auto object-contain"
           />
           <div className="text-center space-y-1">
-            <p className="text-[10px] font-medium uppercase tracking-[0.28em] text-[#3B82F6]">
+            <p className="text-[10px] font-semibold uppercase tracking-[0.28em] text-[#1D4ED8]">
               Alumni Relations Cell
             </p>
-            <h2 className="font-display text-2xl sm:text-3xl font-normal text-white">
-              Mega Alumni Meet <span className="text-[#D4AF37]">2027</span>
+            <h2 className="font-display text-2xl sm:text-3xl font-normal text-[#141821]">
+              Mega Alumni Meet <span className="text-[#B5861D]">2027</span>
             </h2>
           </div>
-          <div className="w-48 h-0.5 bg-white/10 rounded-full overflow-hidden">
-            <div className="h-full bg-gradient-to-r from-[#1D4ED8] via-[#D4AF37] to-[#F3E5AB] animate-load-bar" />
+          <div className="w-48 h-0.5 bg-[#141821]/10 rounded-full overflow-hidden">
+            <div className="h-full bg-gradient-to-r from-[#1D4ED8] via-[#C6972C] to-[#D4AF37] animate-load-bar" />
           </div>
         </div>
       </div>
@@ -208,7 +207,6 @@ export default function App() {
       setBatchmatesPreview((sameCourse.length > 0 ? sameCourse : others).slice(0, 4));
     });
 
-    // Tactile mobile haptic double-tap confirmation
     if (typeof navigator !== 'undefined' && typeof navigator.vibrate === 'function') {
       navigator.vibrate([18, 45, 30]);
     }
@@ -239,9 +237,9 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen bg-black text-slate-100 flex flex-col">
-      {/* Hi-Res Institutional Masthead directly on OLED Black */}
-      <header className="bg-black pt-5 pb-2">
+    <div className="min-h-screen bg-[#F6F3EC] text-[#141821] flex flex-col">
+      {/* Hi-Res Institutional Masthead directly on Oatmeal White */}
+      <header className="bg-[#F6F3EC] pt-5 pb-2">
         <div className="max-w-5xl mx-auto px-4">
           <div className="flex flex-wrap items-center justify-center sm:justify-between gap-4 sm:gap-3">
             <div className="flex items-center gap-4 order-2 sm:order-1">
@@ -268,7 +266,7 @@ export default function App() {
             <button
               type="button"
               onClick={() => setShowInlineGuide((v) => !v)}
-              className="text-[11px] font-medium text-slate-500 hover:text-white flex items-center gap-1 cursor-pointer transition-colors"
+              className="text-[11px] font-medium text-slate-500 hover:text-[#141821] flex items-center gap-1 cursor-pointer transition-colors"
             >
               {showInlineGuide ? <EyeOff className="w-3 h-3" /> : <Eye className="w-3 h-3" />}
               <span>{showInlineGuide ? 'Hide Guide' : 'Show Guide'}</span>
@@ -276,7 +274,7 @@ export default function App() {
             <button
               type="button"
               onClick={() => setShowQrModal(true)}
-              className="text-[11px] font-semibold text-slate-500 hover:text-[#3B82F6] flex items-center gap-1.5 cursor-pointer transition-colors"
+              className="text-[11px] font-semibold text-slate-600 hover:text-[#1D4ED8] flex items-center gap-1.5 cursor-pointer transition-colors"
             >
               <QrCode className="w-3 h-3" />
               <span>QR Standee</span>
@@ -287,7 +285,7 @@ export default function App() {
                 window.location.hash = '#admin';
                 setRoute('admin');
               }}
-              className="text-[11px] font-semibold text-slate-500 hover:text-[#D4AF37] flex items-center gap-1.5 cursor-pointer transition-colors"
+              className="text-[11px] font-semibold text-slate-600 hover:text-[#A17615] flex items-center gap-1.5 cursor-pointer transition-colors"
             >
               <Lock className="w-3 h-3" />
               <span>Host Desk</span>
@@ -295,27 +293,27 @@ export default function App() {
           </div>
 
           {showInlineGuide && (
-            <div className="pointer-events-none flex flex-wrap justify-end gap-3 text-[10px] text-slate-400">
-              <span className="text-[#3B82F6]">↑ Printable Gate QR</span>
-              <span className="text-[#D4AF37]">↑ PIN: 2027 · Scanner, Delete &amp; Excel</span>
+            <div className="pointer-events-none flex flex-wrap justify-end gap-3 text-[10px]">
+              <span className="text-[#1D4ED8] font-medium">↑ Printable Gate QR</span>
+              <span className="text-[#A17615] font-medium">↑ PIN: 2027 · Pre-Reg Details, Scanner, Delete &amp; Excel</span>
             </div>
           )}
         </div>
 
         {/* Editorial Title + Live Countdown */}
         <section className="text-center space-y-4 -mt-3">
-          <p className="text-[11px] font-medium uppercase tracking-[0.26em] text-[#3B82F6]">
+          <p className="text-[11px] font-semibold uppercase tracking-[0.26em] text-[#1D4ED8]">
             IMS Ghaziabad · Alumni Relations Cell
           </p>
-          <h1 className="font-display text-4xl sm:text-5xl font-normal text-white tracking-tight">
-            Mega Alumni Meet <span className="text-[#D4AF37]">2027</span>
+          <h1 className="font-display text-4xl sm:text-5xl font-normal text-[#141821] tracking-tight">
+            Mega Alumni Meet <span className="text-[#B5861D]">2027</span>
           </h1>
-          <p className="text-xs sm:text-sm text-slate-400 font-normal">
+          <p className="text-xs sm:text-sm text-slate-600 font-normal">
             Sunday, 10th Jan 2027 &nbsp;·&nbsp; 11:00 AM Onwards (Followed by Lunch) &nbsp;·&nbsp; NH-9, Ghaziabad
           </p>
 
-          {/* Compact Live Countdown (Days / Hrs / Mins / Secs) */}
-          <div className="inline-flex items-center gap-3 sm:gap-5 px-5 py-3 rounded-2xl bg-[#09090D] mt-1">
+          {/* Compact Live Countdown */}
+          <div className="inline-flex items-center gap-3 sm:gap-5 px-6 py-3 rounded-2xl bg-white shadow-xs mt-1">
             {[
               { label: 'Days', val: countdown.days },
               { label: 'Hrs', val: countdown.hours },
@@ -323,9 +321,9 @@ export default function App() {
               { label: 'Secs', val: countdown.secs }
             ].map((item, i) => (
               <React.Fragment key={item.label}>
-                {i > 0 && <span className="text-slate-700 font-normal">:</span>}
+                {i > 0 && <span className="text-slate-300 font-normal">:</span>}
                 <div className="text-center min-w-[38px]">
-                  <div className="text-lg sm:text-xl font-semibold font-mono text-[#D4AF37]">
+                  <div className="text-lg sm:text-xl font-semibold font-mono text-[#B5861D]">
                     {String(item.val).padStart(2, '0')}
                   </div>
                   <div className="text-[9px] uppercase tracking-widest text-slate-500 font-medium">
@@ -346,11 +344,11 @@ export default function App() {
             />
 
             {/* Who's Here From Your Batch / Course */}
-            <div className="max-w-xl mx-auto rounded-3xl bg-[#0A0A0D] p-6 space-y-4">
+            <div className="max-w-xl mx-auto rounded-3xl bg-white p-6 space-y-4 shadow-xs">
               <div className="flex items-center justify-between gap-3">
                 <div className="flex items-center gap-2">
-                  <Users className="w-4 h-4 text-[#3B82F6]" />
-                  <span className="text-xs font-medium text-white">
+                  <Users className="w-4 h-4 text-[#1D4ED8]" />
+                  <span className="text-xs font-semibold text-[#141821]">
                     {batchmatesPreview.length > 0
                       ? `On Campus Today (${confirmedPass.course})`
                       : 'Batchmates Wall'}
@@ -362,7 +360,7 @@ export default function App() {
                     window.location.hash = '#batchmates';
                     setRoute('batchmates');
                   }}
-                  className="text-xs font-medium text-[#D4AF37] hover:underline cursor-pointer"
+                  className="text-xs font-semibold text-[#A17615] hover:underline cursor-pointer"
                 >
                   View All Batchmates →
                 </button>
@@ -377,18 +375,18 @@ export default function App() {
                   {batchmatesPreview.map((b) => (
                     <div
                       key={b.id || b.passCode}
-                      className="rounded-xl bg-black px-3.5 py-2.5 flex items-center justify-between gap-2"
+                      className="rounded-xl bg-[#F6F3EC] px-3.5 py-2.5 flex items-center justify-between gap-2"
                     >
                       <div className="min-w-0">
-                        <div className="text-xs font-medium text-white truncate">{b.name}</div>
+                        <div className="text-xs font-medium text-[#141821] truncate">{b.name}</div>
                         <div className="text-[11px] text-slate-500 truncate">
                           {b.course}{b.batchYear ? ` · ${b.batchYear}` : ''}
                         </div>
                       </div>
                       {b.category === 'Platinum' ? (
-                        <Crown className="w-3.5 h-3.5 text-slate-300 shrink-0" />
+                        <Crown className="w-3.5 h-3.5 text-slate-700 shrink-0" />
                       ) : (
-                        <Award className="w-3.5 h-3.5 text-[#D4AF37] shrink-0" />
+                        <Award className="w-3.5 h-3.5 text-[#C6972C] shrink-0" />
                       )}
                     </div>
                   ))}
@@ -399,13 +397,13 @@ export default function App() {
         ) : (
           <section className="max-w-xl mx-auto">
             {showInlineGuide && (
-              <div className="pointer-events-none flex items-center justify-center gap-6 mb-2 text-[10px] text-slate-400">
+              <div className="pointer-events-none flex items-center justify-center gap-6 mb-2 text-[10px] text-slate-500">
                 <span>↓ 273 Master List (Mobile / Name)</span>
-                <span className="text-slate-600">|</span>
+                <span className="text-slate-300">|</span>
                 <span>↓ Auto Tier by Batch Year</span>
               </div>
             )}
-            <div className="flex justify-center gap-8 mb-7 text-xs font-medium tracking-wider uppercase">
+            <div className="flex justify-center gap-8 mb-7 text-xs font-semibold tracking-wider uppercase">
               <button
                 type="button"
                 onClick={() => {
@@ -414,8 +412,8 @@ export default function App() {
                 }}
                 className={`pb-2 cursor-pointer transition-colors ${
                   mode === 'prereg'
-                    ? 'text-[#D4AF37] border-b-2 border-[#D4AF37]'
-                    : 'text-slate-500 hover:text-slate-300'
+                    ? 'text-[#A17615] border-b-2 border-[#C6972C]'
+                    : 'text-slate-500 hover:text-[#141821]'
                 }`}
               >
                 Pre-Registered Check-In
@@ -430,8 +428,8 @@ export default function App() {
                 }}
                 className={`pb-2 cursor-pointer transition-colors ${
                   mode === 'walkin'
-                    ? 'text-[#D4AF37] border-b-2 border-[#D4AF37]'
-                    : 'text-slate-500 hover:text-slate-300'
+                    ? 'text-[#A17615] border-b-2 border-[#C6972C]'
+                    : 'text-slate-500 hover:text-[#141821]'
                 }`}
               >
                 Walk-In / New Entry
@@ -439,28 +437,27 @@ export default function App() {
             </div>
 
             {mode === 'prereg' && !selectedAlum ? (
-              <div className="rounded-3xl bg-[#0A0A0D] p-7 sm:p-9 space-y-6">
+              <div className="rounded-3xl bg-white p-7 sm:p-9 space-y-6 shadow-sm">
                 <div className="space-y-1.5 text-center">
-                  <h2 className="font-display text-2xl font-normal text-white">
+                  <h2 className="font-display text-2xl font-normal text-[#141821]">
                     Welcome Back
                   </h2>
-                  <p className="text-xs text-slate-400 font-normal">
+                  <p className="text-xs text-slate-500 font-normal">
                     Enter your 10-digit mobile number or full name to retrieve your pass.
                   </p>
                 </div>
 
-                <div className="flex items-center rounded-2xl bg-black px-4 py-3.5 focus-within:ring-1 focus-within:ring-[#D4AF37]">
+                <div className="flex items-center rounded-2xl bg-[#F6F3EC] px-4 py-3.5 focus-within:ring-1 focus-within:ring-[#C6972C]">
                   <input
                     type="text"
                     value={lookupQuery}
                     onChange={(e) => handleLookupChange(e.target.value)}
                     placeholder="Mobile number or full name"
-                    className="w-full bg-transparent text-base font-medium text-white tracking-wide focus:outline-none"
+                    className="w-full bg-transparent text-base font-medium text-[#141821] tracking-wide focus:outline-none placeholder:text-slate-400"
                     autoFocus
                   />
                 </div>
 
-                {/* Returning Alumni: Already Checked In -> View My Pass */}
                 {existingPassMatch && (
                   <button
                     type="button"
@@ -470,17 +467,17 @@ export default function App() {
                         setBatchmatesPreview(all.filter((b) => b.passCode !== existingPassMatch.passCode).slice(0, 4));
                       });
                     }}
-                    className="w-full p-4 rounded-2xl bg-[#D4AF37]/15 hover:bg-[#D4AF37]/20 flex items-center justify-between gap-3 cursor-pointer transition-colors text-left"
+                    className="w-full p-4 rounded-2xl bg-[#D4AF37]/15 hover:bg-[#D4AF37]/25 flex items-center justify-between gap-3 cursor-pointer transition-colors text-left"
                   >
                     <div>
-                      <div className="text-[10px] uppercase tracking-[0.18em] text-[#D4AF37] font-medium">
+                      <div className="text-[10px] uppercase tracking-[0.18em] text-[#9A6F10] font-semibold">
                         Already Checked In
                       </div>
-                      <div className="text-sm font-medium text-white mt-0.5">
+                      <div className="text-sm font-semibold text-[#141821] mt-0.5">
                         View {existingPassMatch.name}&apos;s {existingPassMatch.category} Pass
                       </div>
                     </div>
-                    <ArrowRight className="w-4 h-4 text-[#D4AF37] shrink-0" />
+                    <ArrowRight className="w-4 h-4 text-[#A17615] shrink-0" />
                   </button>
                 )}
 
@@ -491,22 +488,22 @@ export default function App() {
                         key={m.id}
                         type="button"
                         onClick={() => handleSelectMatch(m)}
-                        className="w-full text-left p-4 rounded-2xl bg-[#111116] hover:bg-[#171720] flex items-center justify-between gap-4 cursor-pointer transition-colors"
+                        className="w-full text-left p-4 rounded-2xl bg-[#F6F3EC] hover:bg-[#EDE8DC] flex items-center justify-between gap-4 cursor-pointer transition-colors"
                       >
                         <div>
-                          <div className="font-medium text-sm text-white flex items-center gap-2">
+                          <div className="font-semibold text-sm text-[#141821] flex items-center gap-2">
                             <span>{m.name}</span>
                             {m.category === 'Platinum' ? (
-                              <Crown className="w-3.5 h-3.5 text-slate-200" />
+                              <Crown className="w-3.5 h-3.5 text-slate-700" />
                             ) : (
-                              <Award className="w-3.5 h-3.5 text-[#D4AF37]" />
+                              <Award className="w-3.5 h-3.5 text-[#C6972C]" />
                             )}
                           </div>
-                          <div className="text-xs text-slate-400 mt-0.5">
-                            <span className="text-[#3B82F6] font-medium">{m.course}</span> · {m.category} · {maskPhone(m.phone)}
+                          <div className="text-xs text-slate-500 mt-0.5">
+                            <span className="text-[#1D4ED8] font-semibold">{m.course}</span> · {m.category} · {maskPhone(m.phone)}
                           </div>
                         </div>
-                        <ArrowRight className="w-4 h-4 text-[#D4AF37] shrink-0" />
+                        <ArrowRight className="w-4 h-4 text-[#A17615] shrink-0" />
                       </button>
                     ))}
                   </div>
@@ -514,7 +511,7 @@ export default function App() {
 
                 {(normalizePhone(lookupQuery).length >= 10 || lookupQuery.trim().length >= 4) && matches.length === 0 && !existingPassMatch && (
                   <div className="text-center space-y-2 pt-1">
-                    <p className="text-xs text-slate-400">
+                    <p className="text-xs text-slate-500">
                       Not found in the confirmed list.
                     </p>
                     <button
@@ -525,29 +522,29 @@ export default function App() {
                         else setName(lookupQuery.trim());
                         setMode('walkin');
                       }}
-                      className="text-xs font-medium text-[#D4AF37] hover:underline cursor-pointer"
+                      className="text-xs font-semibold text-[#A17615] hover:underline cursor-pointer"
                     >
                       Continue as Walk-In Guest →
                     </button>
                   </div>
                 )}
 
-                {/* Quick Demo Fill for Fast Testing */}
-                <div className="pt-4 border-t border-white/[0.06] flex flex-wrap items-center justify-center gap-2">
-                  <span className="text-[10px] uppercase tracking-wider text-slate-500 font-bold">
+                {/* Quick Demo Fill */}
+                <div className="pt-4 border-t border-slate-100 flex flex-wrap items-center justify-center gap-2">
+                  <span className="text-[10px] uppercase tracking-wider text-slate-400 font-semibold">
                     Quick Demo:
                   </span>
                   <button
                     type="button"
                     onClick={() => handleLookupChange('9650002538')}
-                    className="px-3 py-1 rounded-lg bg-white/[0.06] hover:bg-white/[0.12] text-[11px] text-slate-200 font-semibold cursor-pointer"
+                    className="px-3 py-1 rounded-lg bg-[#F6F3EC] hover:bg-[#EAE5DA] text-[11px] text-[#141821] font-medium cursor-pointer"
                   >
                     Platinum (Saurabh)
                   </button>
                   <button
                     type="button"
                     onClick={() => handleLookupChange('9625333483')}
-                    className="px-3 py-1 rounded-lg bg-[#D4AF37]/15 hover:bg-[#D4AF37]/25 text-[11px] text-[#D4AF37] font-semibold cursor-pointer"
+                    className="px-3 py-1 rounded-lg bg-[#D4AF37]/20 hover:bg-[#D4AF37]/30 text-[11px] text-[#8F650D] font-semibold cursor-pointer"
                   >
                     Gold (Anuj)
                   </button>
@@ -556,16 +553,16 @@ export default function App() {
             ) : (
               <form
                 onSubmit={handleConfirmCheckin}
-                className="rounded-3xl bg-[#0A0A0D] p-7 sm:p-9 space-y-5"
+                className="rounded-3xl bg-white p-7 sm:p-9 space-y-5 shadow-sm"
               >
-                <div className="flex items-center justify-between pb-3 border-b border-white/[0.06]">
+                <div className="flex items-center justify-between pb-3 border-b border-slate-100">
                   <div>
-                    <div className="text-[10px] uppercase tracking-[0.2em] text-[#D4AF37] font-bold">
+                    <div className="text-[10px] uppercase tracking-[0.2em] text-[#A17615] font-semibold">
                       {selectedAlum
                         ? `${selectedAlum.category} Tier (Verified) · ${selectedAlum.passCode}`
                         : `Auto Tier: ${resolvedCategory} ${batchYear ? `(Batch ${batchYear})` : '(By Passing Year)'}`}
                     </div>
-                    <div className="text-lg font-bold text-white">
+                    <div className="text-lg font-semibold text-[#141821]">
                       {selectedAlum ? selectedAlum.name : 'Walk-In Check-In'}
                     </div>
                   </div>
@@ -573,7 +570,7 @@ export default function App() {
                     <button
                       type="button"
                       onClick={() => setSelectedAlum(null)}
-                      className="text-xs text-slate-400 hover:text-white cursor-pointer"
+                      className="text-xs text-slate-500 hover:text-[#141821] cursor-pointer"
                     >
                       Change
                     </button>
@@ -582,33 +579,33 @@ export default function App() {
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
                   <div>
-                    <label className="block text-slate-400 font-semibold mb-1.5">Full Name *</label>
+                    <label className="block text-slate-600 font-medium mb-1.5">Full Name *</label>
                     <input
                       type="text"
                       value={name}
                       onChange={(e) => setName(e.target.value)}
                       placeholder="Your full name"
-                      className="w-full px-3.5 py-2.5 rounded-xl bg-black text-white focus:outline-none focus:ring-1 focus:ring-[#D4AF37]"
+                      className="w-full px-3.5 py-2.5 rounded-xl bg-[#F6F3EC] text-[#141821] focus:outline-none focus:ring-1 focus:ring-[#C6972C]"
                       required
                     />
                   </div>
                   <div>
-                    <label className="block text-slate-400 font-semibold mb-1.5">Mobile Number *</label>
+                    <label className="block text-slate-600 font-medium mb-1.5">Mobile Number *</label>
                     <input
                       type="tel"
                       value={phone}
                       onChange={(e) => setPhone(e.target.value)}
                       placeholder="10-digit mobile"
-                      className="w-full px-3.5 py-2.5 rounded-xl bg-black text-white focus:outline-none focus:ring-1 focus:ring-[#D4AF37]"
+                      className="w-full px-3.5 py-2.5 rounded-xl bg-[#F6F3EC] text-[#141821] focus:outline-none focus:ring-1 focus:ring-[#C6972C]"
                       required
                     />
                   </div>
                   <div>
-                    <label className="block text-slate-400 font-semibold mb-1.5">Course *</label>
+                    <label className="block text-slate-600 font-medium mb-1.5">Course *</label>
                     <select
                       value={course}
                       onChange={(e) => setCourse(e.target.value)}
-                      className="w-full px-3.5 py-2.5 rounded-xl bg-black text-white focus:outline-none focus:ring-1 focus:ring-[#3B82F6]"
+                      className="w-full px-3.5 py-2.5 rounded-xl bg-[#F6F3EC] text-[#141821] focus:outline-none focus:ring-1 focus:ring-[#1D4ED8]"
                     >
                       {COURSES.map((c) => (
                         <option key={c} value={c}>{c}</option>
@@ -617,7 +614,7 @@ export default function App() {
                     </select>
                   </div>
                   <div>
-                    <label className="block text-slate-400 font-semibold mb-1.5">
+                    <label className="block text-slate-600 font-medium mb-1.5">
                       Batch / Passing Year {!selectedAlum && '*'}
                     </label>
                     <input
@@ -627,35 +624,35 @@ export default function App() {
                       value={batchYear}
                       onChange={(e) => setBatchYear(e.target.value)}
                       placeholder="e.g. 2012"
-                      className="w-full px-3.5 py-2.5 rounded-xl bg-black text-white focus:outline-none focus:ring-1 focus:ring-[#D4AF37]"
+                      className="w-full px-3.5 py-2.5 rounded-xl bg-[#F6F3EC] text-[#141821] focus:outline-none focus:ring-1 focus:ring-[#C6972C]"
                       required={!selectedAlum}
                     />
                   </div>
                   <div className="sm:col-span-2">
-                    <label className="block text-slate-400 font-semibold mb-1.5">Organization &amp; Role (Optional)</label>
+                    <label className="block text-slate-600 font-medium mb-1.5">Organization &amp; Role (Optional)</label>
                     <input
                       type="text"
                       value={companyRole}
                       onChange={(e) => setCompanyRole(e.target.value)}
                       placeholder="e.g. Director, Acme Tech"
-                      className="w-full px-3.5 py-2.5 rounded-xl bg-black text-white focus:outline-none focus:ring-1 focus:ring-[#D4AF37]"
+                      className="w-full px-3.5 py-2.5 rounded-xl bg-[#F6F3EC] text-[#141821] focus:outline-none focus:ring-1 focus:ring-[#C6972C]"
                     />
                   </div>
                 </div>
 
                 {/* Spouse Entry */}
-                <div className="rounded-2xl bg-black p-4 space-y-3">
+                <div className="rounded-2xl bg-[#F6F3EC] p-4 space-y-3">
                   <div className="flex items-center justify-between gap-3">
-                    <span className="text-xs font-semibold text-slate-200">
+                    <span className="text-xs font-medium text-[#141821]">
                       Attending with Spouse?
                     </span>
                     <button
                       type="button"
                       onClick={() => setBringingSpouse((v) => !v)}
-                      className={`px-3.5 py-1.5 rounded-xl text-xs font-bold cursor-pointer transition-colors ${
+                      className={`px-3.5 py-1.5 rounded-xl text-xs font-semibold cursor-pointer transition-colors ${
                         bringingSpouse
                           ? 'bg-[#D4AF37] text-black'
-                          : 'bg-[#121218] text-slate-400'
+                          : 'bg-white text-slate-600'
                       }`}
                     >
                       {bringingSpouse ? 'Yes, With Spouse' : 'Solo'}
@@ -667,21 +664,21 @@ export default function App() {
                       value={spouseName}
                       onChange={(e) => setSpouseName(e.target.value)}
                       placeholder="Spouse's Full Name"
-                      className="w-full px-3.5 py-2.5 rounded-xl bg-[#0A0A0D] text-xs text-white focus:outline-none focus:ring-1 focus:ring-[#D4AF37]"
+                      className="w-full px-3.5 py-2.5 rounded-xl bg-white text-xs text-[#141821] focus:outline-none focus:ring-1 focus:ring-[#C6972C]"
                     />
                   )}
                 </div>
 
                 {errorMsg && (
-                  <p className="text-xs font-semibold text-rose-400">{errorMsg}</p>
+                  <p className="text-xs font-medium text-rose-600">{errorMsg}</p>
                 )}
 
                 <button
                   type="submit"
-                  className={`w-full py-3.5 rounded-2xl text-black font-semibold text-sm flex items-center justify-center gap-2 cursor-pointer transition-colors ${
+                  className={`w-full py-3.5 rounded-2xl font-semibold text-sm flex items-center justify-center gap-2 cursor-pointer transition-colors shadow-sm ${
                     resolvedCategory === 'Platinum'
-                      ? 'bg-slate-200 hover:bg-white'
-                      : 'bg-[#D4AF37] hover:bg-[#E5C158]'
+                      ? 'bg-[#141821] hover:bg-[#232938] text-white'
+                      : 'bg-[#D4AF37] hover:bg-[#C6972C] text-black'
                   }`}
                 >
                   <Check className="w-4 h-4" />
@@ -694,47 +691,47 @@ export default function App() {
 
         {/* Minimal Non-Blocking Flow Diagram for Director / Faculty Review */}
         {showInlineGuide && !confirmedPass && (
-          <section className="max-w-3xl mx-auto rounded-2xl bg-[#07070A] px-5 py-4 space-y-2.5">
-            <div className="text-[10px] uppercase tracking-[0.2em] text-[#D4AF37] font-medium text-center">
+          <section className="max-w-3xl mx-auto rounded-2xl bg-white px-5 py-4 space-y-2.5 shadow-2xs">
+            <div className="text-[10px] uppercase tracking-[0.2em] text-[#A17615] font-semibold text-center">
               Portal Flow Overview (Director &amp; Faculty Guide)
             </div>
-            <div className="flex flex-wrap items-center justify-center gap-2 text-[11px] text-slate-300">
-              <span className="px-2.5 py-1 rounded-lg bg-black text-white">1. Mobile / Name Lookup</span>
-              <ArrowRight className="w-3.5 h-3.5 text-[#3B82F6]" />
-              <span className="px-2.5 py-1 rounded-lg bg-black text-white">2. Auto Platinum / Gold + Spouse</span>
-              <ArrowRight className="w-3.5 h-3.5 text-[#D4AF37]" />
-              <span className="px-2.5 py-1 rounded-lg bg-black text-white">3. VIP QR Pass &amp; Batchmates</span>
-              <ArrowRight className="w-3.5 h-3.5 text-[#3B82F6]" />
-              <span className="px-2.5 py-1 rounded-lg bg-black text-white">4. Host Desk (Scan &amp; Excel)</span>
+            <div className="flex flex-wrap items-center justify-center gap-2 text-[11px] text-slate-700">
+              <span className="px-2.5 py-1 rounded-lg bg-[#F6F3EC] font-medium">1. Mobile / Name Lookup</span>
+              <ArrowRight className="w-3.5 h-3.5 text-[#1D4ED8]" />
+              <span className="px-2.5 py-1 rounded-lg bg-[#F6F3EC] font-medium">2. Auto Platinum / Gold + Spouse</span>
+              <ArrowRight className="w-3.5 h-3.5 text-[#C6972C]" />
+              <span className="px-2.5 py-1 rounded-lg bg-[#F6F3EC] font-medium">3. VIP QR Pass &amp; Batchmates</span>
+              <ArrowRight className="w-3.5 h-3.5 text-[#1D4ED8]" />
+              <span className="px-2.5 py-1 rounded-lg bg-[#F6F3EC] font-medium">4. Host Desk (Pre-Reg, Scan &amp; Excel)</span>
             </div>
           </section>
         )}
 
         {/* Grounded Event-Day Flow Strip */}
-        <section className="max-w-3xl mx-auto pt-4 grid grid-cols-1 sm:grid-cols-3 gap-4 text-center sm:text-left">
-          <div className="rounded-2xl bg-[#07070A] p-4 space-y-1">
-            <div className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#3B82F6]">
+        <section className="max-w-3xl mx-auto pt-2 grid grid-cols-1 sm:grid-cols-3 gap-4 text-center sm:text-left">
+          <div className="rounded-2xl bg-white p-4 space-y-1 shadow-2xs">
+            <div className="text-[10px] font-semibold uppercase tracking-[0.2em] text-[#1D4ED8]">
               11:00 AM · Welcome
             </div>
-            <div className="text-xs font-semibold text-white">Gate Check-In &amp; Kit</div>
+            <div className="text-xs font-semibold text-[#141821]">Gate Check-In &amp; Kit</div>
             <div className="text-[11px] text-slate-500">
               Show your Platinum or Gold pass at the Main Welcome Desk.
             </div>
           </div>
-          <div className="rounded-2xl bg-[#07070A] p-4 space-y-1">
-            <div className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#D4AF37]">
+          <div className="rounded-2xl bg-white p-4 space-y-1 shadow-2xs">
+            <div className="text-[10px] font-semibold uppercase tracking-[0.2em] text-[#A17615]">
               12:00 PM · Gala
             </div>
-            <div className="text-xs font-semibold text-white">Alumni Felicitation</div>
+            <div className="text-xs font-semibold text-[#141821]">Alumni Felicitation</div>
             <div className="text-[11px] text-slate-500">
               Reunion addresses, batch memories &amp; campus tour.
             </div>
           </div>
-          <div className="rounded-2xl bg-[#07070A] p-4 space-y-1">
-            <div className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#3B82F6]">
+          <div className="rounded-2xl bg-white p-4 space-y-1 shadow-2xs">
+            <div className="text-[10px] font-semibold uppercase tracking-[0.2em] text-[#1D4ED8]">
               01:30 PM · Hospitality
             </div>
-            <div className="text-xs font-semibold text-white">Gala Lunch (With Spouse)</div>
+            <div className="text-xs font-semibold text-[#141821]">Gala Lunch (With Spouse)</div>
             <div className="text-[11px] text-slate-500">
               Complimentary lunch &amp; networking at IMS Ghaziabad, NH-9.
             </div>
@@ -742,37 +739,37 @@ export default function App() {
         </section>
       </main>
 
-      <footer className="py-6 text-center text-[11px] text-slate-600">
+      <footer className="py-6 text-center text-[11px] text-slate-500">
         IMS Ghaziabad (University Courses Campus) · Alumni Relations Cell: +91-9667311212
       </footer>
 
       {/* Public Entrance Registration QR Modal */}
       {showQrModal && (
         <div
-          className="fixed inset-0 z-50 bg-black/80 backdrop-blur-xs flex items-center justify-center p-4"
+          className="fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-center justify-center p-4"
           onClick={() => setShowQrModal(false)}
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-sm rounded-3xl bg-[#0A0A0E] p-6 space-y-5 text-center shadow-2xl"
+            className="w-full max-w-sm rounded-3xl bg-[#F6F3EC] p-6 space-y-5 text-center shadow-2xl"
           >
             <div className="flex items-center justify-between">
-              <span className="text-[11px] uppercase tracking-[0.2em] text-[#D4AF37] font-semibold">
+              <span className="text-[11px] uppercase tracking-[0.2em] text-[#A17615] font-semibold">
                 Check-In QR Code
               </span>
               <button
                 type="button"
                 onClick={() => setShowQrModal(false)}
-                className="p-1.5 rounded-lg text-slate-400 hover:text-white cursor-pointer"
+                className="p-1.5 rounded-lg text-slate-500 hover:text-[#141821] cursor-pointer"
               >
                 <X className="w-4 h-4" />
               </button>
             </div>
             <div className="space-y-1">
-              <h3 className="font-display text-2xl text-white">Mega Alumni Meet 2027</h3>
-              <p className="text-xs text-slate-400">Scan to open check-in &amp; claim your VIP pass</p>
+              <h3 className="font-display text-2xl text-[#141821]">Mega Alumni Meet 2027</h3>
+              <p className="text-xs text-slate-500">Scan to open check-in &amp; claim your VIP pass</p>
             </div>
-            <div className="inline-block bg-white p-4 rounded-2xl shadow-xl">
+            <div className="inline-block bg-white p-4 rounded-2xl shadow-md">
               <QRCodeSVG
                 value={typeof window !== 'undefined' ? window.location.origin : 'https://mega-alumni-meet-2027.vercel.app'}
                 size={190}
@@ -782,7 +779,7 @@ export default function App() {
             <button
               type="button"
               onClick={() => window.print()}
-              className="w-full py-2.5 rounded-xl bg-[#D4AF37] hover:bg-[#E5C158] text-xs font-semibold text-black flex items-center justify-center gap-1.5 cursor-pointer"
+              className="w-full py-2.5 rounded-xl bg-[#D4AF37] hover:bg-[#C6972C] text-xs font-semibold text-black flex items-center justify-center gap-1.5 cursor-pointer"
             >
               <Printer className="w-3.5 h-3.5" />
               <span>Print QR Standee</span>

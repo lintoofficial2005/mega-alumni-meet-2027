@@ -16,7 +16,10 @@ import {
   QrCode,
   ScanLine,
   X,
-  Printer
+  Printer,
+  FileSpreadsheet,
+  Mail,
+  Phone
 } from 'lucide-react';
 import { PREREGISTERED_ALUMNI } from '../data/preregisteredAlumni';
 import { getAllCheckins, deleteCheckin, clearAllCheckins } from '../db/alumniDb';
@@ -34,11 +37,11 @@ export default function AlumniAdminDashboard({ onBack }) {
   const [pin, setPin] = useState('');
   const [pinErr, setPinErr] = useState('');
   const [checkins, setCheckins] = useState([]);
-  const [tab, setTab] = useState('checkedin');
+  const [tab, setTab] = useState('checkedin'); // 'checkedin' | 'prereg_details'
   const [tierFilter, setTierFilter] = useState('All');
+  const [courseFilter, setCourseFilter] = useState('All');
   const [search, setSearch] = useState('');
 
-  // Modals: QR Standee & Gate QR Scanner
   const [showStandeeModal, setShowStandeeModal] = useState(false);
   const [showScannerModal, setShowScannerModal] = useState(false);
   const [scanResult, setScanResult] = useState(null);
@@ -56,7 +59,6 @@ export default function AlumniAdminDashboard({ onBack }) {
     loadCheckins();
   }, [unlocked]);
 
-  // Manage live camera QR scanner lifecycle
   useEffect(() => {
     if (!showScannerModal) return undefined;
     let scanner = null;
@@ -175,23 +177,23 @@ export default function AlumniAdminDashboard({ onBack }) {
     canvas.height = H;
 
     img.onload = () => {
-      ctx.fillStyle = '#000000';
+      ctx.fillStyle = '#F6F3EC';
       ctx.fillRect(0, 0, W, H);
       ctx.fillStyle = '#1D4ED8';
       ctx.fillRect(0, 0, W, 14);
-      ctx.fillStyle = '#D4AF37';
+      ctx.fillStyle = '#C6972C';
       ctx.fillRect(0, H - 14, W, 14);
 
       ctx.textAlign = 'center';
-      ctx.fillStyle = '#3B82F6';
+      ctx.fillStyle = '#1D4ED8';
       ctx.font = 'bold 24px sans-serif';
       ctx.fillText('IMS GHAZIABAD · UNIVERSITY COURSES CAMPUS', W / 2, 110);
 
-      ctx.fillStyle = '#FFFFFF';
+      ctx.fillStyle = '#141821';
       ctx.font = 'bold 58px serif';
       ctx.fillText('Mega Alumni Meet 2027', W / 2, 195);
 
-      ctx.fillStyle = '#D4AF37';
+      ctx.fillStyle = '#A17615';
       ctx.font = 'bold 26px sans-serif';
       ctx.fillText('SCAN TO CHECK IN & CLAIM YOUR VIP PASS', W / 2, 265);
 
@@ -203,13 +205,13 @@ export default function AlumniAdminDashboard({ onBack }) {
       ctx.fillRect(cardX, cardY, cardW, cardH);
       ctx.drawImage(img, cardX + 55, cardY + 55, cardW - 110, cardH - 110);
 
-      ctx.fillStyle = '#FFFFFF';
+      ctx.fillStyle = '#141821';
       ctx.font = 'bold 28px sans-serif';
       ctx.fillText('Sunday, 10th Jan 2027  ·  11:00 AM Onwards (Followed by Lunch)', W / 2, 1230);
-      ctx.fillStyle = '#94A3B8';
+      ctx.fillStyle = '#525B6B';
       ctx.font = '24px sans-serif';
       ctx.fillText('IMS Ghaziabad, NH-9, Ghaziabad', W / 2, 1290);
-      ctx.fillStyle = '#D4AF37';
+      ctx.fillStyle = '#1D4ED8';
       ctx.font = '22px monospace';
       ctx.fillText(window.location.origin, W / 2, 1420);
 
@@ -237,6 +239,40 @@ export default function AlumniAdminDashboard({ onBack }) {
     };
   }, [checkins]);
 
+  // Structured Pre-Reg breakdown by Course Sheet
+  const preRegSheetSummary = useMemo(() => {
+    const groups = {};
+    PREREGISTERED_ALUMNI.forEach((r) => {
+      const sheet = r.sheet || r.course || 'Other';
+      if (!groups[sheet]) {
+        groups[sheet] = {
+          sheet,
+          courseLabel: r.course,
+          total: 0,
+          platinum: 0,
+          gold: 0,
+          withEmail: 0,
+          missingPhone: 0
+        };
+      }
+      const g = groups[sheet];
+      g.total += 1;
+      if (r.category === 'Platinum') g.platinum += 1;
+      else g.gold += 1;
+      if (r.email) g.withEmail += 1;
+      if (!r.phone || r.phone.length < 10) g.missingPhone += 1;
+    });
+    return Object.values(groups);
+  }, []);
+
+  const preRegStats = useMemo(() => ({
+    total: PREREGISTERED_ALUMNI.length,
+    platinum: PREREGISTERED_ALUMNI.filter((a) => a.category === 'Platinum').length,
+    gold: PREREGISTERED_ALUMNI.filter((a) => a.category === 'Gold').length,
+    withEmail: PREREGISTERED_ALUMNI.filter((a) => Boolean(a.email)).length,
+    missingPhone: PREREGISTERED_ALUMNI.filter((a) => !a.phone || a.phone.length < 10).length
+  }), []);
+
   const courseBreakdown = useMemo(() => {
     const source = tab === 'checkedin' ? checkins : PREREGISTERED_ALUMNI;
     const map = {};
@@ -254,15 +290,20 @@ export default function AlumniAdminDashboard({ onBack }) {
     const q = search.trim().toLowerCase();
     return base.filter((r) => {
       if (tierFilter !== 'All' && r.category !== tierFilter) return false;
+      if (tab === 'prereg_details' && courseFilter !== 'All' && (r.sheet || r.course) !== courseFilter) {
+        return false;
+      }
       if (!q) return true;
       return (
         (r.name || '').toLowerCase().includes(q) ||
         (r.phone || '').includes(q) ||
+        (r.email || '').toLowerCase().includes(q) ||
         (r.course || '').toLowerCase().includes(q) ||
+        (r.status || '').toLowerCase().includes(q) ||
         (r.passCode || '').toLowerCase().includes(q)
       );
     });
-  }, [tab, checkins, tierFilter, search]);
+  }, [tab, checkins, tierFilter, courseFilter, search]);
 
   const handleExportExcel = () => {
     const wb = XLSX.utils.book_new();
@@ -291,9 +332,10 @@ export default function AlumniAdminDashboard({ onBack }) {
         'Name': r.name,
         'Category': r.category,
         'Course': r.course,
-        'Mobile': r.phone,
+        'Sheet': r.sheet,
+        'Mobile': r.phone || r.rawPhone || '',
         'Email': r.email || '',
-        'Status': r.status
+        'Confirmation Status': r.status
       }))
     );
     XLSX.utils.book_append_sheet(wb, masterSheet, 'Master_Invitees_273');
@@ -303,15 +345,15 @@ export default function AlumniAdminDashboard({ onBack }) {
   const publicUrl = typeof window !== 'undefined' ? window.location.origin : 'https://mega-alumni-meet-2027.vercel.app';
 
   return (
-    <div className="min-h-screen bg-black text-slate-100 flex flex-col">
-      <header className="bg-[#060609]/95 backdrop-blur-md px-4 sm:px-8 py-4 sticky top-0 z-20">
+    <div className="min-h-screen bg-[#F6F3EC] text-[#141821] flex flex-col">
+      <header className="bg-[#F6F3EC]/95 backdrop-blur-md px-4 sm:px-8 py-4 sticky top-0 z-20">
         <div className="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-3">
           <div>
-            <div className="text-[10px] font-medium uppercase tracking-[0.2em] text-[#3B82F6]">
+            <div className="text-[10px] font-semibold uppercase tracking-[0.2em] text-[#1D4ED8]">
               IMS Ghaziabad • Alumni Relations Cell
             </div>
-            <h1 className="font-display text-xl font-normal text-[#D4AF37]">
-              Mega Alumni Meet 2027 — Host Desk
+            <h1 className="font-display text-2xl font-normal text-[#141821]">
+              Mega Alumni Meet <span className="text-[#B5861D]">2027</span> — Host Desk
             </h1>
           </div>
 
@@ -325,23 +367,23 @@ export default function AlumniAdminDashboard({ onBack }) {
                     setScanError('');
                     setShowScannerModal(true);
                   }}
-                  className="px-3 py-2 rounded-xl bg-[#111116] hover:bg-[#191922] text-slate-200 text-xs font-medium flex items-center gap-1.5 cursor-pointer"
+                  className="px-3 py-2 rounded-xl bg-white hover:bg-[#EAE5DA] text-[#141821] text-xs font-medium flex items-center gap-1.5 cursor-pointer shadow-2xs"
                 >
-                  <ScanLine className="w-3.5 h-3.5 text-[#3B82F6]" />
+                  <ScanLine className="w-3.5 h-3.5 text-[#1D4ED8]" />
                   <span>Scan Pass</span>
                 </button>
                 <button
                   type="button"
                   onClick={() => setShowStandeeModal(true)}
-                  className="px-3 py-2 rounded-xl bg-[#111116] hover:bg-[#191922] text-slate-200 text-xs font-medium flex items-center gap-1.5 cursor-pointer"
+                  className="px-3 py-2 rounded-xl bg-white hover:bg-[#EAE5DA] text-[#141821] text-xs font-medium flex items-center gap-1.5 cursor-pointer shadow-2xs"
                 >
-                  <QrCode className="w-3.5 h-3.5 text-[#D4AF37]" />
+                  <QrCode className="w-3.5 h-3.5 text-[#B5861D]" />
                   <span>QR Standee</span>
                 </button>
                 <button
                   type="button"
                   onClick={handleExportExcel}
-                  className="px-3.5 py-2 rounded-xl bg-[#D4AF37] hover:bg-[#E5C158] text-black text-xs font-semibold flex items-center gap-1.5 cursor-pointer"
+                  className="px-3.5 py-2 rounded-xl bg-[#D4AF37] hover:bg-[#C6972C] text-black text-xs font-semibold flex items-center gap-1.5 cursor-pointer shadow-2xs"
                 >
                   <Download className="w-3.5 h-3.5" />
                   <span>Export Excel</span>
@@ -350,7 +392,7 @@ export default function AlumniAdminDashboard({ onBack }) {
                   <button
                     type="button"
                     onClick={handleClearAll}
-                    className="px-3 py-2 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 text-rose-300 text-xs font-medium flex items-center gap-1.5 cursor-pointer"
+                    className="px-3 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-medium flex items-center gap-1.5 cursor-pointer"
                     title="Clear all checked-in records"
                   >
                     <Trash2 className="w-3.5 h-3.5" />
@@ -360,7 +402,7 @@ export default function AlumniAdminDashboard({ onBack }) {
                 <button
                   type="button"
                   onClick={handleLock}
-                  className="px-3 py-2 rounded-xl bg-[#111116] hover:bg-[#191922] text-xs font-medium flex items-center gap-1.5 cursor-pointer"
+                  className="px-3 py-2 rounded-xl bg-[#EAE5DA] hover:bg-[#DFD9CC] text-[#141821] text-xs font-medium flex items-center gap-1.5 cursor-pointer"
                 >
                   <Unlock className="w-3.5 h-3.5" />
                   <span>Lock</span>
@@ -370,7 +412,7 @@ export default function AlumniAdminDashboard({ onBack }) {
             <button
               type="button"
               onClick={onBack}
-              className="px-3.5 py-2 rounded-xl bg-[#1D4ED8] hover:bg-[#2563EB] text-white text-xs font-semibold flex items-center gap-1.5 cursor-pointer"
+              className="px-3.5 py-2 rounded-xl bg-[#1D4ED8] hover:bg-[#1E40AF] text-white text-xs font-semibold flex items-center gap-1.5 cursor-pointer shadow-2xs"
             >
               <ArrowLeft className="w-3.5 h-3.5" />
               <span>Check-In Desk</span>
@@ -383,15 +425,15 @@ export default function AlumniAdminDashboard({ onBack }) {
         <main className="flex-1 flex items-center justify-center p-4">
           <form
             onSubmit={handleUnlock}
-            className="w-full max-w-sm rounded-3xl bg-[#0A0A0E] p-7 text-center space-y-4 shadow-2xl"
+            className="w-full max-w-sm rounded-3xl bg-white p-7 text-center space-y-4 shadow-sm"
           >
-            <div className="w-12 h-12 rounded-2xl mx-auto bg-[#D4AF37]/15 flex items-center justify-center text-[#D4AF37]">
+            <div className="w-12 h-12 rounded-2xl mx-auto bg-[#D4AF37]/15 flex items-center justify-center text-[#A17615]">
               <Lock className="w-6 h-6" />
             </div>
             <div className="space-y-1">
-              <h2 className="text-lg font-semibold text-white">Host / Admin Only</h2>
-              <p className="text-xs text-slate-400">
-                Enter the Alumni Desk PIN to view live check-ins, scan passes, delete entries, and export Excel.
+              <h2 className="text-lg font-semibold text-[#141821]">Host / Admin Only</h2>
+              <p className="text-xs text-slate-500">
+                Enter the Alumni Desk PIN to view live check-ins, structured pre-reg details, scan passes, and export Excel.
               </p>
             </div>
             <input
@@ -403,13 +445,13 @@ export default function AlumniAdminDashboard({ onBack }) {
                 setPinErr('');
               }}
               placeholder="Enter PIN (2027)"
-              className="w-full px-4 py-3 rounded-xl bg-black text-center text-sm font-medium tracking-widest text-white focus:outline-none focus:ring-2 focus:ring-[#D4AF37]"
+              className="w-full px-4 py-3 rounded-xl bg-[#F6F3EC] text-center text-sm font-medium tracking-widest text-[#141821] focus:outline-none focus:ring-2 focus:ring-[#C6972C]"
               autoFocus
             />
-            {pinErr && <p className="text-xs font-medium text-rose-400">{pinErr}</p>}
+            {pinErr && <p className="text-xs font-medium text-rose-600">{pinErr}</p>}
             <button
               type="submit"
-              className="w-full py-3 rounded-xl bg-[#D4AF37] hover:bg-[#E5C158] text-black text-xs font-semibold cursor-pointer"
+              className="w-full py-3 rounded-xl bg-[#D4AF37] hover:bg-[#C6972C] text-black text-xs font-semibold cursor-pointer"
             >
               Unlock Dashboard
             </button>
@@ -417,215 +459,405 @@ export default function AlumniAdminDashboard({ onBack }) {
         </main>
       ) : (
         <main className="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-8 py-6 space-y-6">
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-3.5">
-            <div className="rounded-2xl p-4 bg-[#0A0A0E]">
-              <div className="text-[11px] font-medium uppercase tracking-wider text-slate-400 flex items-center justify-between">
-                <span>Checked-In</span>
-                <CheckCircle2 className="w-4 h-4 text-emerald-400" />
-              </div>
-              <div className="text-2xl font-semibold text-white mt-2">{stats.checkedIn}</div>
-              <div className="text-[11px] text-slate-500 mt-0.5">of {stats.totalPreReg} invited</div>
-            </div>
-
-            <div className="rounded-2xl p-4 bg-[#0A0A0E]">
-              <div className="text-[11px] font-medium uppercase tracking-wider text-slate-400 flex items-center justify-between">
-                <span>Total Lunch Plates</span>
-                <Users className="w-4 h-4 text-[#D4AF37]" />
-              </div>
-              <div className="text-2xl font-semibold text-[#D4AF37] mt-2">{stats.headcount}</div>
-              <div className="text-[11px] text-slate-500 mt-0.5">Includes {stats.spouses} spouses</div>
-            </div>
-
-            <div className="rounded-2xl p-4 bg-[#0A0A0E]">
-              <div className="text-[11px] font-medium uppercase tracking-wider text-slate-300 flex items-center justify-between">
-                <span>Platinum Tier</span>
-                <Crown className="w-4 h-4 text-slate-200" />
-              </div>
-              <div className="text-2xl font-semibold text-white mt-2">{stats.platChecked}</div>
-              <div className="text-[11px] text-slate-500 mt-0.5">{stats.platMaster} in master list</div>
-            </div>
-
-            <div className="rounded-2xl p-4 bg-[#0A0A0E]">
-              <div className="text-[11px] font-medium uppercase tracking-wider text-[#D4AF37] flex items-center justify-between">
-                <span>Gold Tier</span>
-                <Award className="w-4 h-4 text-[#D4AF37]" />
-              </div>
-              <div className="text-2xl font-semibold text-[#E5C158] mt-2">{stats.goldChecked}</div>
-              <div className="text-[11px] text-slate-500 mt-0.5">{stats.goldMaster} in master list</div>
+          {/* Primary Navigation Tabs inside Host Desk */}
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <div className="inline-flex gap-1.5 bg-[#EAE5DA] p-1.5 rounded-2xl">
+              <button
+                type="button"
+                onClick={() => setTab('checkedin')}
+                className={`px-4 py-2 rounded-xl text-xs font-semibold cursor-pointer transition-colors ${
+                  tab === 'checkedin' ? 'bg-white text-[#141821] shadow-2xs' : 'text-slate-600 hover:text-[#141821]'
+                }`}
+              >
+                Live Check-Ins ({checkins.length})
+              </button>
+              <button
+                type="button"
+                onClick={() => setTab('prereg_details')}
+                className={`px-4 py-2 rounded-xl text-xs font-semibold flex items-center gap-1.5 cursor-pointer transition-colors ${
+                  tab === 'prereg_details' ? 'bg-white text-[#141821] shadow-2xs' : 'text-slate-600 hover:text-[#141821]'
+                }`}
+              >
+                <FileSpreadsheet className="w-3.5 h-3.5 text-[#1D4ED8]" />
+                <span>Pre-Reg Data Details ({PREREGISTERED_ALUMNI.length})</span>
+              </button>
             </div>
           </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-            <div className="rounded-2xl p-5 bg-[#0A0A0E] space-y-3">
-              <h2 className="text-sm font-semibold text-[#3B82F6]">
-                Course Breakdown ({tab === 'checkedin' ? 'Checked-In' : 'Master 273'})
-              </h2>
-              {courseBreakdown.length === 0 ? (
-                <p className="text-xs text-slate-500 py-6 text-center">No check-ins yet.</p>
-              ) : (
-                <div className="space-y-2.5">
-                  {courseBreakdown.map((item) => {
-                    const total = (tab === 'checkedin' ? checkins.length : PREREGISTERED_ALUMNI.length) || 1;
-                    const pct = Math.round((item.count / total) * 100);
+          {tab === 'checkedin' ? (
+            <>
+              <div className="grid grid-cols-2 lg:grid-cols-4 gap-3.5">
+                <div className="rounded-2xl p-4 bg-white shadow-2xs">
+                  <div className="text-[11px] font-medium uppercase tracking-wider text-slate-500 flex items-center justify-between">
+                    <span>Checked-In</span>
+                    <CheckCircle2 className="w-4 h-4 text-emerald-600" />
+                  </div>
+                  <div className="text-2xl font-semibold text-[#141821] mt-2">{stats.checkedIn}</div>
+                  <div className="text-[11px] text-slate-500 mt-0.5">of {stats.totalPreReg} invited</div>
+                </div>
+
+                <div className="rounded-2xl p-4 bg-white shadow-2xs">
+                  <div className="text-[11px] font-medium uppercase tracking-wider text-slate-500 flex items-center justify-between">
+                    <span>Total Lunch Plates</span>
+                    <Users className="w-4 h-4 text-[#B5861D]" />
+                  </div>
+                  <div className="text-2xl font-semibold text-[#A17615] mt-2">{stats.headcount}</div>
+                  <div className="text-[11px] text-slate-500 mt-0.5">Includes {stats.spouses} spouses</div>
+                </div>
+
+                <div className="rounded-2xl p-4 bg-white shadow-2xs">
+                  <div className="text-[11px] font-medium uppercase tracking-wider text-slate-500 flex items-center justify-between">
+                    <span>Platinum Tier</span>
+                    <Crown className="w-4 h-4 text-slate-700" />
+                  </div>
+                  <div className="text-2xl font-semibold text-[#141821] mt-2">{stats.platChecked}</div>
+                  <div className="text-[11px] text-slate-500 mt-0.5">{stats.platMaster} in master list</div>
+                </div>
+
+                <div className="rounded-2xl p-4 bg-white shadow-2xs">
+                  <div className="text-[11px] font-medium uppercase tracking-wider text-[#A17615] flex items-center justify-between">
+                    <span>Gold Tier</span>
+                    <Award className="w-4 h-4 text-[#C6972C]" />
+                  </div>
+                  <div className="text-2xl font-semibold text-[#A17615] mt-2">{stats.goldChecked}</div>
+                  <div className="text-[11px] text-slate-500 mt-0.5">{stats.goldMaster} in master list</div>
+                </div>
+              </div>
+
+              <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                <div className="rounded-2xl p-5 bg-white shadow-2xs space-y-3">
+                  <h2 className="text-sm font-semibold text-[#1D4ED8]">
+                    Course Breakdown (Checked-In)
+                  </h2>
+                  {courseBreakdown.length === 0 ? (
+                    <p className="text-xs text-slate-400 py-6 text-center">No check-ins yet.</p>
+                  ) : (
+                    <div className="space-y-2.5">
+                      {courseBreakdown.map((item) => {
+                        const total = checkins.length || 1;
+                        const pct = Math.round((item.count / total) * 100);
+                        return (
+                          <div key={item.label} className="space-y-1">
+                            <div className="flex justify-between text-xs font-medium">
+                              <span>{item.label}</span>
+                              <span className="text-slate-500">{item.count} ({pct}%)</span>
+                            </div>
+                            <div className="h-2 rounded-full bg-[#F6F3EC] overflow-hidden">
+                              <div
+                                className="h-full rounded-full bg-gradient-to-r from-[#1D4ED8] to-[#C6972C]"
+                                style={{ width: `${pct}%` }}
+                              />
+                            </div>
+                          </div>
+                        );
+                      })}
+                    </div>
+                  )}
+                </div>
+
+                <div className="lg:col-span-2 rounded-2xl p-5 bg-white shadow-2xs space-y-4">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <div className="relative flex-1 min-w-[200px]">
+                      <Search className="w-3.5 h-3.5 absolute left-3 top-2.5 text-slate-400" />
+                      <input
+                        type="text"
+                        value={search}
+                        onChange={(e) => setSearch(e.target.value)}
+                        placeholder="Search name, mobile, course, or pass ID..."
+                        className="w-full pl-9 pr-3 py-2 rounded-xl bg-[#F6F3EC] text-xs text-[#141821] focus:outline-none focus:ring-1 focus:ring-[#C6972C]"
+                      />
+                    </div>
+                    <div className="flex items-center gap-1.5">
+                      {['All', 'Platinum', 'Gold'].map((t) => (
+                        <button
+                          key={t}
+                          type="button"
+                          onClick={() => setTierFilter(t)}
+                          className={`px-2.5 py-1.5 rounded-lg text-[11px] font-medium cursor-pointer ${
+                            tierFilter === t
+                              ? 'bg-[#141821] text-white'
+                              : 'bg-[#F6F3EC] text-slate-600'
+                          }`}
+                        >
+                          {t}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+
+                  <div className="divide-y divide-slate-100 max-h-[420px] overflow-y-auto">
+                    {displayedRows.length === 0 ? (
+                      <p className="text-xs text-slate-400 py-8 text-center">
+                        No checked-in alumni yet.
+                      </p>
+                    ) : (
+                      displayedRows.map((r) => (
+                        <div key={r.id || r.passCode} className="py-2.5 flex items-center justify-between gap-3 text-xs">
+                          <div className="min-w-0">
+                            <div className="font-semibold text-[#141821] flex items-center gap-2">
+                              <span className="truncate">{r.name}</span>
+                              <span className="font-mono text-[10px] text-slate-400 shrink-0">{r.passCode}</span>
+                            </div>
+                            <div className="text-[11px] text-slate-500">
+                              {r.course}
+                              {r.phone ? ` • ${r.phone}` : ''}
+                              {r.bringingSpouse ? ` • Spouse: ${r.spouseName || 'Yes'}` : ''}
+                            </div>
+                          </div>
+                          <div className="flex items-center gap-2 shrink-0">
+                            <span
+                              className={`px-2.5 py-0.5 rounded-full text-[10px] font-semibold uppercase ${
+                                r.category === 'Platinum'
+                                  ? 'bg-[#141821] text-white'
+                                  : 'bg-[#D4AF37] text-black'
+                              }`}
+                            >
+                              {r.category}
+                            </span>
+                            <button
+                              type="button"
+                              onClick={() => handleDeleteRow(r)}
+                              title="Delete check-in"
+                              className="p-1.5 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 cursor-pointer transition-colors"
+                            >
+                              <Trash2 className="w-3.5 h-3.5" />
+                            </button>
+                          </div>
+                        </div>
+                      ))
+                    )}
+                  </div>
+                </div>
+              </div>
+            </>
+          ) : (
+            /* Structured & Organized Pre-Reg Data Details Page */
+            <div className="space-y-6">
+              {/* Pre-Reg Summary KPIs */}
+              <div className="grid grid-cols-2 lg:grid-cols-5 gap-3.5">
+                <div className="rounded-2xl p-4 bg-white shadow-2xs">
+                  <div className="text-[10px] font-semibold uppercase tracking-wider text-slate-500">
+                    Total Master Roster
+                  </div>
+                  <div className="text-2xl font-semibold text-[#141821] mt-1.5">{preRegStats.total}</div>
+                  <div className="text-[11px] text-slate-400">Across 5 course sheets</div>
+                </div>
+                <div className="rounded-2xl p-4 bg-white shadow-2xs">
+                  <div className="text-[10px] font-semibold uppercase tracking-wider text-slate-500">
+                    Platinum Invitees
+                  </div>
+                  <div className="text-2xl font-semibold text-[#141821] mt-1.5">{preRegStats.platinum}</div>
+                  <div className="text-[11px] text-slate-400">VIP Tier</div>
+                </div>
+                <div className="rounded-2xl p-4 bg-white shadow-2xs">
+                  <div className="text-[10px] font-semibold uppercase tracking-wider text-[#A17615]">
+                    Gold Invitees
+                  </div>
+                  <div className="text-2xl font-semibold text-[#A17615] mt-1.5">{preRegStats.gold}</div>
+                  <div className="text-[11px] text-slate-400">Honored Alumni</div>
+                </div>
+                <div className="rounded-2xl p-4 bg-white shadow-2xs">
+                  <div className="text-[10px] font-semibold uppercase tracking-wider text-[#1D4ED8] flex items-center justify-between">
+                    <span>With Email ID</span>
+                    <Mail className="w-3.5 h-3.5" />
+                  </div>
+                  <div className="text-2xl font-semibold text-[#1D4ED8] mt-1.5">{preRegStats.withEmail}</div>
+                  <div className="text-[11px] text-slate-400">Ready for mail merge</div>
+                </div>
+                <div className="rounded-2xl p-4 bg-white shadow-2xs col-span-2 lg:col-span-1">
+                  <div className="text-[10px] font-semibold uppercase tracking-wider text-amber-700 flex items-center justify-between">
+                    <span>Missing/Short No.</span>
+                    <Phone className="w-3.5 h-3.5" />
+                  </div>
+                  <div className="text-2xl font-semibold text-amber-700 mt-1.5">{preRegStats.missingPhone}</div>
+                  <div className="text-[11px] text-slate-400">Use Name lookup at gate</div>
+                </div>
+              </div>
+
+              {/* Course / Sheet Breakdown Matrix */}
+              <div className="rounded-2xl bg-white p-5 shadow-2xs space-y-3">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <div>
+                    <h2 className="text-sm font-semibold text-[#141821]">
+                      Course-Wise Pre-Registration Matrix
+                    </h2>
+                    <p className="text-xs text-slate-500">
+                      Click any course card below to filter the detailed directory
+                    </p>
+                  </div>
+                  {courseFilter !== 'All' && (
+                    <button
+                      type="button"
+                      onClick={() => setCourseFilter('All')}
+                      className="text-xs font-semibold text-[#1D4ED8] hover:underline cursor-pointer"
+                    >
+                      Show All Courses
+                    </button>
+                  )}
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+                  {preRegSheetSummary.map((g) => {
+                    const active = courseFilter === g.sheet;
                     return (
-                      <div key={item.label} className="space-y-1">
-                        <div className="flex justify-between text-xs font-medium">
-                          <span>{item.label}</span>
-                          <span className="text-slate-400">{item.count} ({pct}%)</span>
+                      <button
+                        key={g.sheet}
+                        type="button"
+                        onClick={() => setCourseFilter(active ? 'All' : g.sheet)}
+                        className={`text-left rounded-2xl p-3.5 transition-all cursor-pointer ${
+                          active
+                            ? 'bg-[#141821] text-white shadow-md'
+                            : 'bg-[#F6F3EC] hover:bg-[#EAE5DA] text-[#141821]'
+                        }`}
+                      >
+                        <div className={`text-[11px] font-semibold truncate ${active ? 'text-[#D4AF37]' : 'text-[#1D4ED8]'}`}>
+                          {g.sheet}
                         </div>
-                        <div className="h-2 rounded-full bg-white/[0.06] overflow-hidden">
-                          <div
-                            className="h-full rounded-full bg-gradient-to-r from-[#2563EB] to-[#D4AF37]"
-                            style={{ width: `${pct}%` }}
-                          />
+                        <div className="text-xl font-semibold mt-1">{g.total}</div>
+                        <div className={`text-[11px] mt-1 flex items-center justify-between ${active ? 'text-slate-300' : 'text-slate-500'}`}>
+                          <span>Plat: {g.platinum}</span>
+                          <span>Gold: {g.gold}</span>
                         </div>
-                      </div>
+                        <div className={`text-[10px] mt-0.5 ${active ? 'text-slate-400' : 'text-slate-400'}`}>
+                          Emails: {g.withEmail} · No/Short Ph: {g.missingPhone}
+                        </div>
+                      </button>
                     );
                   })}
                 </div>
-              )}
-            </div>
+              </div>
 
-            <div className="lg:col-span-2 rounded-2xl p-5 bg-[#0A0A0E] space-y-4">
-              <div className="flex flex-wrap items-center justify-between gap-2">
-                <div className="flex gap-1.5 bg-black p-1 rounded-xl">
-                  <button
-                    type="button"
-                    onClick={() => setTab('checkedin')}
-                    className={`px-3 py-1.5 rounded-lg text-xs font-medium cursor-pointer ${
-                      tab === 'checkedin' ? 'bg-[#1D4ED8] text-white' : 'text-slate-400 hover:text-white'
-                    }`}
-                  >
-                    Checked-In ({checkins.length})
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setTab('master')}
-                    className={`px-3 py-1.5 rounded-lg text-xs font-medium cursor-pointer ${
-                      tab === 'master' ? 'bg-[#1D4ED8] text-white' : 'text-slate-400 hover:text-white'
-                    }`}
-                  >
-                    Master List ({PREREGISTERED_ALUMNI.length})
-                  </button>
+              {/* Organized Detailed Pre-Reg Table */}
+              <div className="rounded-2xl bg-white p-5 shadow-2xs space-y-4">
+                <div className="flex flex-wrap items-center justify-between gap-3">
+                  <div className="relative flex-1 min-w-[220px]">
+                    <Search className="w-3.5 h-3.5 absolute left-3 top-2.5 text-slate-400" />
+                    <input
+                      type="text"
+                      value={search}
+                      onChange={(e) => setSearch(e.target.value)}
+                      placeholder="Filter by name, phone, email, course, pass ID, or status note..."
+                      className="w-full pl-9 pr-3 py-2 rounded-xl bg-[#F6F3EC] text-xs text-[#141821] focus:outline-none focus:ring-1 focus:ring-[#C6972C]"
+                    />
+                  </div>
+                  <div className="flex items-center gap-1.5">
+                    {['All', 'Platinum', 'Gold'].map((t) => (
+                      <button
+                        key={t}
+                        type="button"
+                        onClick={() => setTierFilter(t)}
+                        className={`px-3 py-1.5 rounded-lg text-[11px] font-medium cursor-pointer ${
+                          tierFilter === t
+                            ? 'bg-[#141821] text-white'
+                            : 'bg-[#F6F3EC] text-slate-600'
+                        }`}
+                      >
+                        {t}
+                      </button>
+                    ))}
+                  </div>
                 </div>
 
-                <div className="flex items-center gap-2">
-                  {['All', 'Platinum', 'Gold'].map((t) => (
-                    <button
-                      key={t}
-                      type="button"
-                      onClick={() => setTierFilter(t)}
-                      className={`px-2.5 py-1 rounded-lg text-[11px] font-medium cursor-pointer ${
-                        tierFilter === t
-                          ? 'bg-[#D4AF37] text-black'
-                          : 'bg-white/5 text-slate-300'
-                      }`}
-                    >
-                      {t}
-                    </button>
-                  ))}
+                <div className="text-[11px] text-slate-500">
+                  Showing <strong className="text-[#141821]">{displayedRows.length}</strong> of {PREREGISTERED_ALUMNI.length} pre-registered alumni
+                  {courseFilter !== 'All' ? ` in ${courseFilter}` : ''}
+                </div>
+
+                <div className="overflow-x-auto max-h-[520px] overflow-y-auto">
+                  <table className="w-full text-left border-collapse text-xs">
+                    <thead className="sticky top-0 bg-[#F6F3EC] text-[10px] uppercase tracking-wider text-slate-600">
+                      <tr>
+                        <th className="py-2.5 px-3 rounded-l-lg">Pass ID</th>
+                        <th className="py-2.5 px-3">Alumni Name</th>
+                        <th className="py-2.5 px-3">Course</th>
+                        <th className="py-2.5 px-3">Tier</th>
+                        <th className="py-2.5 px-3">Mobile</th>
+                        <th className="py-2.5 px-3">Email</th>
+                        <th className="py-2.5 px-3 rounded-r-lg">Faculty Status Note</th>
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-slate-100">
+                      {displayedRows.map((r) => (
+                        <tr key={r.id} className="hover:bg-[#FAF8F4]">
+                          <td className="py-2.5 px-3 font-mono text-[11px] text-slate-500 whitespace-nowrap">
+                            {r.passCode}
+                          </td>
+                          <td className="py-2.5 px-3 font-semibold text-[#141821] whitespace-nowrap">
+                            {r.name}
+                          </td>
+                          <td className="py-2.5 px-3 text-[#1D4ED8] font-medium whitespace-nowrap">
+                            {r.course}
+                          </td>
+                          <td className="py-2.5 px-3 whitespace-nowrap">
+                            <span
+                              className={`px-2 py-0.5 rounded-full text-[10px] font-semibold uppercase ${
+                                r.category === 'Platinum'
+                                  ? 'bg-[#141821] text-white'
+                                  : 'bg-[#D4AF37] text-black'
+                              }`}
+                            >
+                              {r.category}
+                            </span>
+                          </td>
+                          <td className="py-2.5 px-3 font-mono text-[11px] text-slate-600 whitespace-nowrap">
+                            {r.phone || r.rawPhone || <span className="text-amber-600">Missing</span>}
+                          </td>
+                          <td className="py-2.5 px-3 text-slate-600 max-w-[200px] truncate">
+                            {r.email || <span className="text-slate-300">—</span>}
+                          </td>
+                          <td className="py-2.5 px-3 text-slate-500 max-w-[240px] truncate" title={r.status}>
+                            {r.status}
+                          </td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
                 </div>
               </div>
-
-              <div className="relative">
-                <Search className="w-3.5 h-3.5 absolute left-3 top-2.5 text-slate-500" />
-                <input
-                  type="text"
-                  value={search}
-                  onChange={(e) => setSearch(e.target.value)}
-                  placeholder="Search alumni name, mobile, course, or pass ID..."
-                  className="w-full pl-9 pr-3 py-2 rounded-xl bg-black text-xs text-white focus:outline-none focus:ring-1 focus:ring-[#D4AF37]"
-                />
-              </div>
-
-              <div className="divide-y divide-white/[0.06] max-h-[420px] overflow-y-auto">
-                {displayedRows.length === 0 ? (
-                  <p className="text-xs text-slate-500 py-8 text-center">
-                    No records match your current filter.
-                  </p>
-                ) : (
-                  displayedRows.map((r) => (
-                    <div key={r.id || r.passCode} className="py-2.5 flex items-center justify-between gap-3 text-xs">
-                      <div className="min-w-0">
-                        <div className="font-medium text-white flex items-center gap-2">
-                          <span className="truncate">{r.name}</span>
-                          <span className="font-mono text-[10px] text-slate-500 shrink-0">{r.passCode}</span>
-                        </div>
-                        <div className="text-[11px] text-slate-400">
-                          {r.course}
-                          {r.phone ? ` • ${r.phone}` : ''}
-                          {r.bringingSpouse ? ` • Spouse: ${r.spouseName || 'Yes'}` : ''}
-                        </div>
-                      </div>
-                      <div className="flex items-center gap-2 shrink-0">
-                        <span
-                          className={`px-2.5 py-0.5 rounded-full text-[10px] font-semibold uppercase ${
-                            r.category === 'Platinum'
-                              ? 'bg-slate-200 text-black'
-                              : 'bg-[#D4AF37] text-black'
-                          }`}
-                        >
-                          {r.category}
-                        </span>
-                        {tab === 'checkedin' && (
-                          <button
-                            type="button"
-                            onClick={() => handleDeleteRow(r)}
-                            title="Delete check-in"
-                            className="p-1.5 rounded-lg text-slate-500 hover:text-rose-400 hover:bg-rose-500/10 cursor-pointer transition-colors"
-                          >
-                            <Trash2 className="w-3.5 h-3.5" />
-                          </button>
-                        )}
-                      </div>
-                    </div>
-                  ))
-                )}
-              </div>
             </div>
-          </div>
+          )}
         </main>
       )}
 
       {/* Entrance Registration QR Standee Modal */}
       {showStandeeModal && (
         <div
-          className="fixed inset-0 z-50 bg-black/80 backdrop-blur-xs flex items-center justify-center p-4"
+          className="fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-center justify-center p-4"
           onClick={() => setShowStandeeModal(false)}
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-md rounded-3xl bg-[#0A0A0E] p-6 space-y-5 text-center shadow-2xl"
+            className="w-full max-w-md rounded-3xl bg-[#F6F3EC] p-6 space-y-5 text-center shadow-2xl"
           >
             <div className="flex items-center justify-between">
-              <span className="text-[11px] uppercase tracking-[0.2em] text-[#D4AF37] font-semibold">
+              <span className="text-[11px] uppercase tracking-[0.2em] text-[#A17615] font-semibold">
                 Registration QR Standee
               </span>
               <button
                 type="button"
                 onClick={() => setShowStandeeModal(false)}
-                className="p-1.5 rounded-lg text-slate-400 hover:text-white cursor-pointer"
+                className="p-1.5 rounded-lg text-slate-500 hover:text-[#141821] cursor-pointer"
               >
                 <X className="w-4 h-4" />
               </button>
             </div>
 
             <div className="space-y-1">
-              <h3 className="font-display text-2xl text-white">Mega Alumni Meet 2027</h3>
-              <p className="text-xs text-slate-400">Scan at entrance to check in &amp; claim VIP pass</p>
+              <h3 className="font-display text-2xl text-[#141821]">Mega Alumni Meet 2027</h3>
+              <p className="text-xs text-slate-500">Scan at entrance to check in &amp; claim VIP pass</p>
             </div>
 
-            <div ref={standeeRef} className="inline-block bg-white p-4 rounded-2xl shadow-xl">
+            <div ref={standeeRef} className="inline-block bg-white p-4 rounded-2xl shadow-md">
               <QRCodeSVG value={publicUrl} size={200} level="H" />
             </div>
 
-            <div className="text-[11px] font-mono text-slate-400 break-all">{publicUrl}</div>
+            <div className="text-[11px] font-mono text-slate-500 break-all">{publicUrl}</div>
 
             <div className="flex gap-2.5">
               <button
                 type="button"
                 onClick={() => window.print()}
-                className="flex-1 py-2.5 rounded-xl bg-white/10 hover:bg-white/15 text-xs font-medium text-white flex items-center justify-center gap-1.5 cursor-pointer"
+                className="flex-1 py-2.5 rounded-xl bg-white hover:bg-[#EAE5DA] text-xs font-medium text-[#141821] flex items-center justify-center gap-1.5 cursor-pointer"
               >
                 <Printer className="w-3.5 h-3.5" />
                 <span>Print</span>
@@ -633,7 +865,7 @@ export default function AlumniAdminDashboard({ onBack }) {
               <button
                 type="button"
                 onClick={handleDownloadStandee}
-                className="flex-1 py-2.5 rounded-xl bg-[#D4AF37] hover:bg-[#E5C158] text-xs font-semibold text-black flex items-center justify-center gap-1.5 cursor-pointer"
+                className="flex-1 py-2.5 rounded-xl bg-[#D4AF37] hover:bg-[#C6972C] text-xs font-semibold text-black flex items-center justify-center gap-1.5 cursor-pointer"
               >
                 <Download className="w-3.5 h-3.5" />
                 <span>Download PNG</span>
@@ -646,21 +878,21 @@ export default function AlumniAdminDashboard({ onBack }) {
       {/* Gate & Lunch QR Pass Scanner Modal */}
       {showScannerModal && (
         <div
-          className="fixed inset-0 z-50 bg-black/80 backdrop-blur-xs flex items-center justify-center p-4"
+          className="fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-center justify-center p-4"
           onClick={() => setShowScannerModal(false)}
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-md rounded-3xl bg-[#0A0A0E] p-6 space-y-4 shadow-2xl"
+            className="w-full max-w-md rounded-3xl bg-[#F6F3EC] p-6 space-y-4 shadow-2xl"
           >
             <div className="flex items-center justify-between">
-              <span className="text-[11px] uppercase tracking-[0.2em] text-[#3B82F6] font-semibold">
+              <span className="text-[11px] uppercase tracking-[0.2em] text-[#1D4ED8] font-semibold">
                 Gate &amp; Lunch QR Scanner
               </span>
               <button
                 type="button"
                 onClick={() => setShowScannerModal(false)}
-                className="p-1.5 rounded-lg text-slate-400 hover:text-white cursor-pointer"
+                className="p-1.5 rounded-lg text-slate-500 hover:text-[#141821] cursor-pointer"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -668,21 +900,21 @@ export default function AlumniAdminDashboard({ onBack }) {
 
             <div id="alumni-qr-reader" className="w-full rounded-2xl overflow-hidden bg-black min-h-[220px]" />
 
-            {scanError && <p className="text-xs text-rose-400 text-center">{scanError}</p>}
+            {scanError && <p className="text-xs text-rose-600 text-center">{scanError}</p>}
 
             {scanResult && (
-              <div className="rounded-2xl bg-black p-4 space-y-1.5">
+              <div className="rounded-2xl bg-white p-4 space-y-1.5 shadow-2xs">
                 <div className="flex items-center justify-between">
-                  <span className="text-sm font-semibold text-white">{scanResult.name}</span>
+                  <span className="text-sm font-semibold text-[#141821]">{scanResult.name}</span>
                   <span
                     className={`px-2.5 py-0.5 rounded-full text-[10px] font-semibold uppercase ${
-                      scanResult.category === 'Platinum' ? 'bg-slate-200 text-black' : 'bg-[#D4AF37] text-black'
+                      scanResult.category === 'Platinum' ? 'bg-[#141821] text-white' : 'bg-[#D4AF37] text-black'
                     }`}
                   >
                     {scanResult.category}
                   </span>
                 </div>
-                <div className="text-xs text-slate-400">
+                <div className="text-xs text-slate-500">
                   {scanResult.course} · Pass {scanResult.passCode} · {scanResult.spouse}
                 </div>
               </div>
@@ -697,7 +929,7 @@ export default function AlumniAdminDashboard({ onBack }) {
                   setScanError('');
                 }}
                 placeholder="Or enter Pass ID (e.g. IMS-PLT-001)"
-                className="flex-1 px-3 py-2 rounded-xl bg-black text-xs text-white focus:outline-none focus:ring-1 focus:ring-[#D4AF37]"
+                className="flex-1 px-3 py-2 rounded-xl bg-white text-xs text-[#141821] focus:outline-none focus:ring-1 focus:ring-[#C6972C]"
               />
               <button
                 type="submit"

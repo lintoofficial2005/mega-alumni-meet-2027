@@ -37,22 +37,22 @@ export default function BatchmatesWall({
   }, [list, courseFilter, search]);
 
   return (
-    <div className="min-h-screen bg-black text-slate-100 flex flex-col">
-      <header className="bg-black/95 backdrop-blur-md px-4 sm:px-8 py-4 sticky top-0 z-20">
+    <div className="min-h-screen bg-[#F6F3EC] text-[#141821] flex flex-col">
+      <header className="bg-[#F6F3EC]/95 backdrop-blur-md px-4 sm:px-8 py-4 sticky top-0 z-20">
         <div className="max-w-4xl mx-auto flex items-center justify-between gap-3">
           <div>
-            <div className="text-[10px] font-medium uppercase tracking-[0.2em] text-[#3B82F6]">
+            <div className="text-[10px] font-semibold uppercase tracking-[0.2em] text-[#1D4ED8]">
               IMS Ghaziabad · On Campus Today
             </div>
-            <h1 className="font-display text-2xl font-normal text-white">
-              Checked-In <span className="text-[#D4AF37]">Batchmates</span>
+            <h1 className="font-display text-2xl font-normal text-[#141821]">
+              Checked-In <span className="text-[#A17615]">Batchmates</span>
             </h1>
           </div>
 
           <button
             type="button"
             onClick={onBack}
-            className="px-4 py-2 rounded-xl bg-[#0D0D12] hover:bg-[#15151E] text-xs font-medium text-slate-200 flex items-center gap-1.5 cursor-pointer"
+            className="px-4 py-2 rounded-xl bg-[#EAE5DA] hover:bg-[#DFD9CC] text-xs font-medium text-[#141821] flex items-center gap-1.5 cursor-pointer"
           >
             <ArrowLeft className="w-3.5 h-3.5" />
             <span>Back</span>
@@ -70,8 +70,8 @@ export default function BatchmatesWall({
                 onClick={() => setCourseFilter(c)}
                 className={`px-3 py-1.5 rounded-xl text-xs font-medium cursor-pointer transition-colors ${
                   courseFilter === c
-                    ? 'bg-[#D4AF37] text-black'
-                    : 'bg-[#0A0A0D] text-slate-400 hover:text-white'
+                    ? 'bg-[#141821] text-white'
+                    : 'bg-white text-slate-600 hover:text-[#141821]'
                 }`}
               >
                 {c}
@@ -80,21 +80,21 @@ export default function BatchmatesWall({
           </div>
 
           <div className="relative sm:w-64">
-            <Search className="w-3.5 h-3.5 absolute left-3 top-3 text-slate-500" />
+            <Search className="w-3.5 h-3.5 absolute left-3 top-3 text-slate-400" />
             <input
               type="text"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Search name, batch, company..."
-              className="w-full pl-9 pr-3 py-2 rounded-xl bg-[#0A0A0D] text-xs text-white focus:outline-none focus:ring-1 focus:ring-[#D4AF37]"
+              className="w-full pl-9 pr-3 py-2 rounded-xl bg-white text-xs text-[#141821] focus:outline-none focus:ring-1 focus:ring-[#C6972C] shadow-2xs"
             />
           </div>
         </div>
 
         {filtered.length === 0 ? (
-          <div className="rounded-3xl bg-[#0A0A0D] p-12 text-center space-y-2">
-            <Users className="w-7 h-7 text-slate-600 mx-auto" />
-            <p className="text-sm text-slate-400">
+          <div className="rounded-3xl bg-white p-12 text-center space-y-2 shadow-xs">
+            <Users className="w-7 h-7 text-slate-400 mx-auto" />
+            <p className="text-sm text-slate-500">
               No checked-in alumni match this filter yet.
             </p>
           </div>
@@ -105,27 +105,27 @@ export default function BatchmatesWall({
               return (
                 <div
                   key={r.id || r.passCode}
-                  className="rounded-2xl bg-[#0A0A0D] p-4 flex items-center justify-between gap-3"
+                  className="rounded-2xl bg-white p-4 flex items-center justify-between gap-3 shadow-2xs"
                 >
                   <div>
-                    <div className="text-sm font-medium text-white flex items-center gap-2">
+                    <div className="text-sm font-medium text-[#141821] flex items-center gap-2">
                       <span>{r.name}</span>
                       {sameBatch && (
-                        <span className="text-[10px] px-2 py-0.5 rounded-full bg-[#D4AF37]/15 text-[#D4AF37]">
+                        <span className="text-[10px] px-2 py-0.5 rounded-full bg-[#D4AF37]/20 text-[#9A6F10] font-semibold">
                           Your Batch
                         </span>
                       )}
                     </div>
-                    <div className="text-xs text-slate-400 mt-0.5">
-                      <span className="text-[#3B82F6]">{r.course}</span>
+                    <div className="text-xs text-slate-500 mt-0.5">
+                      <span className="text-[#1D4ED8] font-medium">{r.course}</span>
                       {r.batchYear ? ` · Batch ${r.batchYear}` : ''}
                       {r.companyRole ? ` · ${r.companyRole}` : ''}
                     </div>
                   </div>
                   {r.category === 'Platinum' ? (
-                    <Crown className="w-4 h-4 text-slate-300 shrink-0" />
+                    <Crown className="w-4 h-4 text-slate-700 shrink-0" />
                   ) : (
-                    <Award className="w-4 h-4 text-[#D4AF37] shrink-0" />
+                    <Award className="w-4 h-4 text-[#C6972C] shrink-0" />
                   )}
                 </div>
               );
