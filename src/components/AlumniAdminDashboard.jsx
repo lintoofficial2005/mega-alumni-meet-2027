@@ -191,7 +191,7 @@ export default function AlumniAdminDashboard({ onBack }) {
 
       ctx.fillStyle = '#000044';
       ctx.font = 'bold 58px serif';
-      ctx.fillText('Mega Alumni Meet 2027', W / 2, 195);
+      ctx.fillText('Mega Alumni Carnival 2027', W / 2, 195);
 
       ctx.fillStyle = '#A17615';
       ctx.font = 'bold 26px sans-serif';
@@ -217,7 +217,7 @@ export default function AlumniAdminDashboard({ onBack }) {
 
       const link = document.createElement('a');
       link.href = canvas.toDataURL('image/png');
-      link.download = 'IMS_Mega_Alumni_Meet_2027_QR_Standee.png';
+      link.download = 'IMS_Mega_Alumni_Carnival_2027_QR_Standee.png';
       link.click();
     };
     img.src = 'data:image/svg+xml;base64,' + btoa(unescape(encodeURIComponent(svgData)));
@@ -339,7 +339,7 @@ export default function AlumniAdminDashboard({ onBack }) {
       }))
     );
     XLSX.utils.book_append_sheet(wb, masterSheet, 'Master_Invitees_273');
-    XLSX.writeFile(wb, 'IMS_Mega_Alumni_Meet_2027_Report.xlsx');
+    XLSX.writeFile(wb, 'IMS_Mega_Alumni_Carnival_2027_Report.xlsx');
   };
 
   const publicUrl = typeof window !== 'undefined' ? window.location.origin : 'https://mega-alumni-meet-2027.vercel.app';
@@ -353,7 +353,7 @@ export default function AlumniAdminDashboard({ onBack }) {
               IMS Ghaziabad • Alumni Relations Cell
             </div>
             <h1 className="font-display text-2xl font-normal text-[#000044]">
-              Mega Alumni Meet <span className="text-[#000044]">2027</span> — Host Desk
+              Mega Alumni Carnival <span className="text-[#000044]">2027</span> — Host Desk
             </h1>
           </div>
 
@@ -843,7 +843,7 @@ export default function AlumniAdminDashboard({ onBack }) {
             </div>
 
             <div className="space-y-1">
-              <h3 className="font-display text-2xl text-[#000044]">Mega Alumni Meet 2027</h3>
+              <h3 className="font-display text-2xl text-[#000044]">Mega Alumni Carnival 2027</h3>
               <p className="text-xs text-slate-500">Scan at entrance to check in &amp; claim VIP pass</p>
             </div>
 

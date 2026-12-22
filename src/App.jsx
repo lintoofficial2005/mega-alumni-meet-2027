@@ -102,7 +102,7 @@ export default function App() {
               Alumni Relations Cell
             </p>
             <h2 className="font-display text-2xl sm:text-3xl font-normal text-[#000044]">
-              Mega Alumni Meet <span className="text-[#000044]">2027</span>
+              Mega Alumni Carnival <span className="text-[#000044]">2027</span>
             </h2>
           </div>
           <div className="w-48 h-0.5 bg-[#000044]/10 rounded-full overflow-hidden">
@@ -306,7 +306,7 @@ export default function App() {
             IMS Ghaziabad · Alumni Relations Cell
           </p>
           <h1 className="font-display text-4xl sm:text-5xl font-normal text-[#000044] tracking-tight">
-            Mega Alumni Meet <span className="text-[#A67B16]">2027</span>
+            Mega Alumni Carnival <span className="text-[#A67B16]">2027</span>
           </h1>
           <p className="text-xs sm:text-sm text-slate-700 font-normal">
             Sunday, 10th Jan 2027 &nbsp;·&nbsp; 11:00 AM Onwards (Followed by Lunch) &nbsp;·&nbsp; NH-9, Ghaziabad
@@ -766,7 +766,7 @@ export default function App() {
               </button>
             </div>
             <div className="space-y-1">
-              <h3 className="font-display text-2xl text-[#000044]">Mega Alumni Meet 2027</h3>
+              <h3 className="font-display text-2xl text-[#000044]">Mega Alumni Carnival 2027</h3>
               <p className="text-xs text-slate-500">Scan to open check-in &amp; claim your VIP pass</p>
             </div>
             <div className="inline-block bg-white p-4 rounded-2xl shadow-md">

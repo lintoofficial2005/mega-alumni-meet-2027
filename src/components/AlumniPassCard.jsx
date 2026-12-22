@@ -33,9 +33,9 @@ export default function AlumniPassCard({ record, onShuffleGreeting, onEditDetail
   });
 
   const handleShareInvite = () => {
-    const text = `Checked in at IMS Ghaziabad Mega Alumni Meet 2027! ${window.location.origin}`;
+    const text = `Checked in at IMS Ghaziabad Mega Alumni Carnival 2027! ${window.location.origin}`;
     if (navigator.share) {
-      navigator.share({ title: 'Mega Alumni Meet 2027', text, url: window.location.origin }).catch(() => {});
+      navigator.share({ title: 'Mega Alumni Carnival 2027', text, url: window.location.origin }).catch(() => {});
     } else {
       navigator.clipboard?.writeText(text);
     }
@@ -139,7 +139,7 @@ export default function AlumniPassCard({ record, onShuffleGreeting, onEditDetail
                       IMS Ghaziabad · Official Entry Pass
                     </div>
                     <h3 className="font-display text-xl sm:text-2xl font-normal text-[#000044]">
-                      Mega Alumni Meet <span className="text-[#9A6F10]">2027</span>
+                      Mega Alumni Carnival <span className="text-[#9A6F10]">2027</span>
                     </h3>
                   </div>
                 </div>
