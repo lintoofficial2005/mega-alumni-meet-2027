@@ -243,7 +243,7 @@ export default function App() {
         <div className="max-w-5xl mx-auto px-4">
           <div className="flex flex-wrap items-center justify-center sm:justify-between gap-4 sm:gap-3">
             <div className="flex items-center gap-4 order-2 sm:order-1">
-              <img src="/logos/years-36.png" alt="36 Years of Academic Excellence" className="h-10 sm:h-12 w-auto object-contain" />
+              <img src="/logos/years-37.png" alt="37 Years of Academic Excellence" className="h-10 sm:h-12 w-auto object-contain" />
               <img src="/logos/aicte.png" alt="AICTE" className="h-10 sm:h-12 w-auto object-contain" />
               <img src="/logos/qs-igauge.png" alt="QS I-GAUGE" className="h-6 sm:h-7 w-auto object-contain" />
             </div>
