@@ -165,6 +165,7 @@ export default function App() {
     setPhone(alum.phone || '');
     setEmail(alum.email || '');
     setCourse(alum.course || 'BBA');
+    setBatchYear(alum.batch || '');
     setPassCode(alum.passCode);
     setErrorMsg('');
   };
@@ -536,6 +537,13 @@ export default function App() {
                   </span>
                   <button
                     type="button"
+                    onClick={() => handleLookupChange('9582112687')}
+                    className="px-3 py-1 rounded-lg bg-[#000044] hover:bg-[#000066] text-[11px] text-white font-semibold cursor-pointer"
+                  >
+                    Vishal Sachdeva (9582112687)
+                  </button>
+                  <button
+                    type="button"
                     onClick={() => handleLookupChange('9650002538')}
                     className="px-3 py-1 rounded-lg bg-[#F0F8FF] hover:bg-[#E1EEF9] text-[11px] text-[#000044] font-medium cursor-pointer"
                   >
@@ -618,12 +626,10 @@ export default function App() {
                       Batch / Passing Year {!selectedAlum && '*'}
                     </label>
                     <input
-                      type="number"
-                      min="1990"
-                      max="2026"
+                      type="text"
                       value={batchYear}
                       onChange={(e) => setBatchYear(e.target.value)}
-                      placeholder="e.g. 2012"
+                      placeholder="e.g. 2012 or 2005-2008"
                       className="w-full px-3.5 py-2.5 rounded-xl bg-[#F0F8FF] text-[#000044] focus:outline-none focus:ring-1 focus:ring-[#000044]"
                       required={!selectedAlum}
                     />
@@ -706,6 +712,17 @@ export default function App() {
             </div>
           </section>
         )}
+
+        {/* Official Carnival Creative Showcase */}
+        <section className="max-w-3xl mx-auto pt-2">
+          <div className="rounded-3xl overflow-hidden shadow-lg liquid-glass p-2">
+            <img
+              src="/logos/carnival-banner.jpg"
+              alt="IMS Ghaziabad Mega Alumni Carnival 2027"
+              className="w-full h-auto rounded-2xl object-cover"
+            />
+          </div>
+        </section>
 
         {/* Grounded Event-Day Flow Strip */}
         <section className="max-w-3xl mx-auto pt-2 grid grid-cols-1 sm:grid-cols-3 gap-4 text-center sm:text-left">

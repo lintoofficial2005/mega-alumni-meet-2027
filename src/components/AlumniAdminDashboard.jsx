@@ -299,6 +299,7 @@ export default function AlumniAdminDashboard({ onBack }) {
         (r.phone || '').includes(q) ||
         (r.email || '').toLowerCase().includes(q) ||
         (r.course || '').toLowerCase().includes(q) ||
+        (r.batch || '').toLowerCase().includes(q) ||
         (r.status || '').toLowerCase().includes(q) ||
         (r.passCode || '').toLowerCase().includes(q)
       );
@@ -770,6 +771,7 @@ export default function AlumniAdminDashboard({ onBack }) {
                         <th className="py-2.5 px-3 rounded-l-lg">Pass ID</th>
                         <th className="py-2.5 px-3">Alumni Name</th>
                         <th className="py-2.5 px-3">Course</th>
+                        <th className="py-2.5 px-3">Batch</th>
                         <th className="py-2.5 px-3">Tier</th>
                         <th className="py-2.5 px-3">Mobile</th>
                         <th className="py-2.5 px-3">Email</th>
@@ -787,6 +789,9 @@ export default function AlumniAdminDashboard({ onBack }) {
                           </td>
                           <td className="py-2.5 px-3 text-[#000044] font-medium whitespace-nowrap">
                             {r.course}
+                          </td>
+                          <td className="py-2.5 px-3 text-slate-600 whitespace-nowrap">
+                            {r.batch || <span className="text-slate-300">—</span>}
                           </td>
                           <td className="py-2.5 px-3 whitespace-nowrap">
                             <span
